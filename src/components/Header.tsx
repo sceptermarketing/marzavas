@@ -53,11 +53,12 @@ export default function Header() {
       {/* Main nav */}
       <div className="relative bg-white pt-3 pb-4">
         <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between px-5 md:px-10 lg:px-[56px]">
-          <div className="flex items-center gap-7">
-            <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
-              <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[34px] w-auto md:h-[41.29px]" />
-            </Link>
-            <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+          <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
+            <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[34px] w-auto md:h-[41.29px]" />
+          </Link>
+          {/* Nav sits centred in the space between the logo and the actions. */}
+          <div className="hidden min-w-0 flex-1 justify-center px-7 xl:flex">
+            <nav aria-label="Main" className="flex items-center gap-4 2xl:gap-6">
               {mainNav.map((item) =>
                 item.children ? (
                   <div key={item.label} className="flex items-center" onMouseEnter={() => openMenu(item.label)}>
@@ -94,7 +95,7 @@ export default function Header() {
             </nav>
           </div>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex shrink-0 items-center justify-end gap-3">
             <Link href="/search" aria-label="Search" className="hidden sm:block">
               <Icon {...icons.search} />
             </Link>
