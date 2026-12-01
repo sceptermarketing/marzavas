@@ -49,3 +49,9 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Section backgrounds run full width; content sits in a 1440px container.
+   --bleed is the gap between the 1440 container and the viewport edge. */
+:root {
+  --bleed: max(0px, calc(50vw - 720px));
+}

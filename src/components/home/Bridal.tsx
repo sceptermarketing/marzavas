@@ -39,7 +39,11 @@ export default function Bridal() {
   // The design shows the carousel scrolled to its last card, with the first one cut off on the left.
   useEffect(() => {
     const el = track.current;
-    if (el) el.scrollLeft = el.scrollWidth;
+    if (!el) return;
+    const id = requestAnimationFrame(() => {
+      el.scrollLeft = el.scrollWidth;
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 241, behavior: "smooth" });
@@ -66,9 +70,9 @@ export default function Bridal() {
             </div>
           </div>
 
-          <div ref={track} className="no-scrollbar flex snap-x gap-6 overflow-x-auto">
+          <div ref={track} className="no-scrollbar -ml-4 flex gap-6 overflow-x-auto md:ml-[calc(-80px-var(--bleed))]">
             {products.map((p, i) => (
-              <Link key={i} href="/wedding/engagement-rings" className="group flex w-[217px] shrink-0 snap-start flex-col gap-2">
+              <Link key={i} href="/wedding/engagement-rings" className="group flex w-[217px] shrink-0 flex-col gap-2">
                 <span className="relative block h-[249.317px] w-full overflow-hidden rounded-[8px]">
                   <Image
                     src={p.src}

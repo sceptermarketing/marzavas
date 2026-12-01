@@ -63,7 +63,7 @@ export default function Collections() {
         </div>
         <div
           ref={track}
-          className="no-scrollbar -mr-4 flex snap-x gap-4 overflow-x-auto md:-mr-20 md:pr-20"
+          className="no-scrollbar -mr-4 flex snap-x gap-4 overflow-x-auto md:mr-[calc(-80px-var(--bleed))] md:pr-[calc(80px+var(--bleed))]"
         >
           {collections.map((c) => (
             <Link
