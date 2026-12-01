@@ -32,13 +32,13 @@ const highlights = ["Personalized designs", "Thoughtful craftsmanship", "Jewelry
 export default function CustomProcess() {
   return (
     <section>
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch gap-8 px-4 py-12 md:px-20 lg:flex-row lg:gap-0">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch gap-8 px-5 py-12 md:px-10 lg:px-20 lg:flex-row lg:gap-0">
         <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-12 md:px-[72px] md:py-20 lg:h-[596px]">
-          <p className="font-arimo text-[12px] leading-[normal] font-bold tracking-[2.88px] whitespace-nowrap text-black/60">
+          <p className="shrink-0 text-[12px] leading-[normal] font-bold tracking-[2.88px] whitespace-nowrap text-black/60">
             HOW CUSTOM DESIGN WORKS
           </p>
-          <div className="h-7" />
-          <ol className="flex w-full flex-col">
+          <div aria-hidden className="h-7 shrink-0" />
+          <ol className="flex w-full shrink-0 flex-col">
             {steps.map((s, i) => (
               <li
                 key={s.title}
@@ -54,7 +54,7 @@ export default function CustomProcess() {
           </ol>
         </div>
 
-        <div className="flex items-center lg:h-[596px] lg:w-[597px] lg:p-20">
+        <div className="flex items-center lg:h-[596px] lg:w-[46.64%] lg:shrink-0 lg:p-20">
           <div className="flex w-full flex-col items-start gap-4 lg:w-[381px]">
             <h2 className="heading-xl">
               Your Vision.
@@ -63,7 +63,8 @@ export default function CustomProcess() {
             </h2>
             <p className="text-[16px] leading-[1.5]">
               Turn your ideas into something extraordinary. Our team helps you create personalized jewelry with the
-              details, gemstones, and style that make it uniquely yours.
+              details, gemstones, and style that <br className="hidden lg:block" />
+              make it uniquely yours.
             </p>
             <ul className="flex w-full flex-col">
               {highlights.map((h) => (

@@ -2,41 +2,31 @@
 
 import { useState } from "react";
 import Icon, { icons } from "../Icon";
+import { faqsFor, type Faq as FaqItem } from "@/lib/faqs";
 
-const faqs = [
-  {
-    q: "How do I start a custom jewelry design?",
-    a: "Begin with a conversation. Share your inspiration, budget, and timeline, and our team will guide you through sketches, stone selection, and every detail until your piece is complete.",
-  },
-  {
-    q: "Do you offer jewelry repair and watch service?",
-    a: "Yes. We handle ring sizing, stone tightening, chain repair and restoration, plus careful service and repair for watches and clocks.",
-  },
-  {
-    q: "Can I schedule a private consultation?",
-    a: "Absolutely. Book an in-store or virtual appointment and we’ll set aside time to talk through your ideas one-on-one.",
-  },
-  {
-    q: "How should I care for my jewelry at home?",
-    a: "Store pieces separately, remove them before swimming or cleaning, and wipe them with a soft cloth. Bring them in for a free inspection and cleaning any time.",
-  },
-  {
-    q: "Do you work with existing stones or family heirlooms?",
-    a: "Yes. We can reset heirloom stones or redesign family pieces into something new while keeping what makes them meaningful.",
-  },
-];
+type FaqProps = {
+  items?: Pick<FaqItem, "q" | "a">[];
+  title?: string;
+  intro?: string;
+  /** Adds FAQPage structured data (use once per page). */
+  schema?: boolean;
+};
 
-export default function Faq() {
+export default function Faq({
+  items = faqsFor("home"),
+  title = "Frequently Asked Questions",
+  intro = "Answers to the questions our clients ask most often, from custom design to care and repair.",
+  schema = true,
+}: FaqProps) {
   const [open, setOpen] = useState(0);
+  const faqs = items;
 
   return (
     <section className="bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-4 pt-10 pb-20 md:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pt-10 pb-20 md:px-10 lg:px-20">
         <div className="flex w-full flex-col items-center gap-4 text-center">
-          <h2 className="heading-xl">Frequently Asked Questions</h2>
-          <p className="text-[16px] leading-[1.5]">
-            Answers to the questions our clients ask most often, from custom design to care and repair.
-          </p>
+          <h2 className="heading-xl">{title}</h2>
+          {intro && <p className="text-[16px] leading-[1.5]">{intro}</p>}
         </div>
         <div className="flex w-full max-w-[890px] flex-col gap-4">
           {faqs.map((f, i) => {
@@ -73,6 +63,18 @@ export default function Faq() {
           })}
         </div>
       </div>
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }),
+          }}
+        />
+      )}
     </section>
   );
 }

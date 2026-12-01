@@ -6,18 +6,18 @@ import Icon, { icons } from "../Icon";
 export default function Elevate() {
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Full-width background; Figma mirrors the photo horizontally */}
+      {/* Full-width background */}
       <Image
         src="/images/elevate.png"
         alt="Gold necklaces with emerald pendants on silk"
         fill
         sizes="100vw"
-        className="-scale-x-100 object-cover"
+        className="object-cover"
       />
-      <div className="relative mx-auto flex min-h-[640px] w-full max-w-[1440px] items-center justify-end py-12 pl-4 lg:pl-0">
-        {/* Panel stays flush with the viewport's right edge on screens wider than 1440 */}
-        <div className="relative flex w-full max-w-[751px] flex-col items-start justify-center gap-4 rounded-l-[8px] bg-white px-6 py-12 md:px-12 md:py-20 lg:mr-[calc(-1*var(--bleed))] lg:max-w-[calc(751px+var(--bleed))] lg:pr-[calc(48px+var(--bleed))]">
-          <h2 className="heading-xl text-balance">Elevate Your Everyday Look with Stunning Jewelry</h2>
+      <div className="relative mx-auto flex min-h-[640px] w-full max-w-[1920px] items-center justify-end py-12 pl-5 lg:pl-0">
+        {/* Panel keeps Figma's 751/1440 share and stays flush with the viewport's right edge */}
+        <div className="relative flex w-full max-w-[751px] flex-col items-start justify-center gap-4 rounded-l-[8px] bg-white px-6 py-12 md:px-12 md:py-20 lg:mr-[calc(-1*var(--bleed))] lg:w-[calc(52.15%+var(--bleed))] lg:max-w-none lg:pr-[calc(48px+var(--bleed))]">
+          <h2 className="heading-xl max-w-[655px] text-balance">Elevate Your Everyday Look with Stunning Jewelry</h2>
           <p className="text-[16px] leading-[1.5]">
             Whether casual or glamorous, our jewelry is designed to add the
             <br className="hidden md:block" /> perfect finishing touch.

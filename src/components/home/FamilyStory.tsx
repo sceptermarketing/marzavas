@@ -4,7 +4,7 @@ import Button from "../Button";
 export default function FamilyStory() {
   return (
     <section>
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-4 pb-20 md:px-20 lg:flex-row lg:gap-[120px]">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pb-20 md:px-10 lg:px-20 lg:flex-row lg:gap-[120px]">
         <div className="flex w-full flex-1 flex-col items-start gap-4">
           <h2 className="heading-xl text-balance">A Family Tradition Since 1957</h2>
           <p className="max-w-[540px] text-[16px] leading-[1.5]">
@@ -29,8 +29,8 @@ export default function FamilyStory() {
             src="/images/storefront.jpg"
             alt="The original Swiss American Jewelers storefront"
             fill
-            sizes="(min-width: 1024px) 580px, 100vw"
-            className="object-cover object-left"
+            sizes="(min-width: 1024px) 930px, 100vw"
+            className="!left-0 !h-full !w-[159.69%] !max-w-none object-cover"
           />
         </div>
       </div>

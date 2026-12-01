@@ -10,6 +10,8 @@ import Services from "@/components/home/Services";
 import Faq from "@/components/home/Faq";
 import Testimonials from "@/components/home/Testimonials";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <main>

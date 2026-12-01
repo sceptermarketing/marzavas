@@ -12,21 +12,25 @@
   --color-review-name: #2f2f2f;
   --color-heritage: #434649;
 
-  /* Figma uses Helvetica for body/UI text */
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Body/UI text: Helvetica (Figma "Text" style) */
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-gilda: var(--font-gilda), "Gilda Display", Georgia, serif;
-  --font-arimo: var(--font-arimo), Arimo, Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* Figma "Text" style: Helvetica, 16px, regular, 150% line height */
 body {
   background: #ffffff;
   color: #000000;
-  font-family: var(--font-sans);
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
 }
 
 /* Section heading: Cormorant Garamond Bold 48px */
@@ -50,8 +54,23 @@ body {
   display: none;
 }
 
-/* Section backgrounds run full width; content sits in a 1440px container.
-   --bleed is the gap between the 1440 container and the viewport edge. */
+/* Section backgrounds run full width; content is fluid (Figma 80px side padding; 40px tablet, 20px phone) up to a
+   1920px column, centered beyond that. --bleed is the gap between that column and the viewport edge. */
 :root {
-  --bleed: max(0px, calc(50vw - 720px));
+  --bleed: max(0px, calc(50vw - 960px));
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

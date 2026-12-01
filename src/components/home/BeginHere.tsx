@@ -11,10 +11,10 @@ const options = [
 export default function BeginHere() {
   return (
     <section className="bg-surface">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-4 py-20 md:px-20 lg:flex-row">
-        <div className="flex w-full flex-col items-start gap-4 lg:w-[528px] lg:shrink-0">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-20 md:px-10 lg:px-20 lg:flex-row">
+        <div className="flex w-full flex-col items-start gap-4 lg:w-[41.25%] lg:shrink-0">
           <h2 className="heading-xl">Not Sure Where to Begin?</h2>
-          <p className="font-arimo text-[16px] leading-[1.5]">
+          <p className="text-[16px] leading-[1.5]">
             Tell us what you’re looking for, and we’ll help point you in the right direction.
           </p>
           <Button href="/contact" className="h-[54px]">
@@ -38,7 +38,7 @@ export default function BeginHere() {
                 />
               </span>
               <span className="font-bold">
-                <span className="block text-[12px] leading-[1.5]">{o.lead}</span>
+                <span className="block text-[12px] leading-[24px]">{o.lead}</span>
                 <span className="block text-[16px] leading-[1.5]">{o.title}</span>
               </span>
             </Link>

@@ -2,8 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import { useRef } from "react";
 import Icon, { icons } from "../Icon";
+import { LoopTrack, useLoopCarousel } from "../useLoopCarousel";
 
 const reviews = [
   {
@@ -25,12 +25,11 @@ const reviews = [
 ];
 
 export default function Testimonials() {
-  const track = useRef<HTMLDivElement>(null);
-  const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 326, behavior: "smooth" });
+  const carousel = useLoopCarousel(reviews.length);
 
   return (
     <section className="bg-neutral-100">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-12 px-4 py-20 md:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-20 md:px-10 lg:px-20">
         <div className="flex w-full flex-col gap-3 md:flex-row md:items-end">
           <div className="flex flex-1 flex-col gap-3">
             <p className="text-[16px] leading-[1.5]">Testimonials</p>
@@ -49,32 +48,35 @@ export default function Testimonials() {
             >
               View All On Google
             </a>
-            <button type="button" aria-label="Previous" onClick={() => scroll(-1)} className="rotate-180 cursor-pointer">
+            <button type="button" aria-label="Previous" onClick={carousel.prev} className="rotate-180 cursor-pointer">
               <Icon {...icons.arrowRight} />
             </button>
-            <button type="button" aria-label="Next" onClick={() => scroll(1)} className="cursor-pointer">
+            <button type="button" aria-label="Next" onClick={carousel.next} className="cursor-pointer">
               <Icon {...icons.arrowRight} />
             </button>
           </div>
         </div>
 
-        <div ref={track} className="no-scrollbar flex w-full snap-x gap-6 overflow-x-auto">
-          {reviews.map((r, i) => (
-            <article
-              key={i}
-              className="flex min-h-[280px] w-[280px] shrink-0 snap-start flex-col gap-8 rounded-[12px] bg-white p-6 lg:w-auto lg:flex-1"
-            >
+        <LoopTrack
+          carousel={carousel}
+          items={reviews}
+          label="Customer reviews"
+          className="w-full"
+          gapClassName="gap-6"
+          itemClassName="w-[280px] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)]"
+          render={(r) => (
+            <article className="flex h-full min-h-[280px] flex-col gap-8 rounded-[12px] bg-white p-6">
               <div className="flex w-full items-start gap-4">
                 <div className="flex flex-1 flex-col gap-1">
                   <p className="text-[16px] leading-[1.5] font-bold whitespace-nowrap text-review-name">{r.name}</p>
-                  <img src="/images/icons/stars.svg" alt="5 out of 5 stars" className="h-4 w-20" />
+                  <img src="/images/icons/stars.svg" alt="5 out of 5 stars" draggable={false} className="h-4 w-20" />
                 </div>
-                <Image src="/images/google.png" alt="Google review" width={40} height={40} className="size-10" />
+                <Image src="/images/google.png" alt="Google review" width={40} height={40} draggable={false} className="size-10" />
               </div>
               <p className="text-[16px] leading-[1.6] whitespace-pre-wrap">{r.text}</p>
             </article>
-          ))}
-        </div>
+          )}
+        />
       </div>
     </section>
   );

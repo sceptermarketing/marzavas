@@ -2,6 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon, { icons } from "./Icon";
+import NewsletterForm from "./forms/NewsletterForm";
+import { footerColumns, fullAddress, site } from "@/lib/site";
 
 /** Crops one icon out of a Figma sprite sheet, matching the design's offsets. */
 function SpriteIcon({
@@ -53,23 +55,10 @@ const socials = [
   { label: "Pinterest", href: "https://www.pinterest.com/", left: "-201.83%" },
 ];
 
-const shopLinks = ["Engagement Rings", "Wedding Bands", "Fine Jewelry", "Custom Designs", "Collections", "Gifts"];
-const navLinks = ["Custom Jewelry", "Wedding", "Jewelry", "Watches", "Services", "Our Story", "Contact"];
-const serviceLinks = ["Custom Jewelry Design", "Jewelry Repair", "Clock & Watch Repair"];
-const careLinks = ["FAQs", "Ring Sizing", "Jewelry Care", "Shipping & Returns", "Financing", "Appointments"];
-
-const slug = (s: string) =>
-  "/" +
-  s
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
 export default function Footer() {
   return (
     <footer className="bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 pt-16 pb-8 md:px-10 lg:px-[120px] lg:pt-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 pt-16 pb-8 md:px-10 lg:px-[120px] lg:pt-20">
         {/* CTA banner */}
         <div className="relative flex min-h-[401px] flex-col items-start justify-center gap-6 overflow-hidden rounded-[24px] p-8 md:p-20">
           <Image
@@ -125,12 +114,12 @@ export default function Footer() {
                 {infoIcon("-29.22%")}
                 <p className="text-[16px] leading-[1.5] font-bold">Our Location</p>
                 <a
-                  href="https://maps.google.com/?q=800+Broadway+Ave,+Lorain,+OH+44052"
+                  href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[14px] leading-[1.5] hover:underline"
                 >
-                  800 Broadway Ave, Lorain, OH 44052
+                  {fullAddress}
                 </a>
               </div>
               <div className="flex flex-col items-start gap-[10px]">
@@ -148,8 +137,8 @@ export default function Footer() {
               <div className="flex flex-col items-start gap-[10px]">
                 {infoIcon("-282.19%")}
                 <p className="text-[16px] leading-[1.5] font-bold">Get in Touch</p>
-                <a href="tel:+14402440426" className="text-[14px] leading-[1.5] hover:underline">
-                  (440) 244-0426
+                <a href={site.phoneHref} className="text-[14px] leading-[1.5] hover:underline">
+                  {site.phone}
                 </a>
                 <div className="flex items-center gap-[5.881px]">
                   {socials.map((s) => (
@@ -177,7 +166,7 @@ export default function Footer() {
             </div>
           </div>
           <a
-            href="https://maps.google.com/?q=800+Broadway+Ave,+Lorain,+OH+44052"
+            href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open map to 800 Broadway Ave, Lorain, OH"
@@ -190,77 +179,36 @@ export default function Footer() {
         <hr className="border-t border-black/10" />
 
         {/* Subscribe */}
-        <form className="flex flex-col gap-3 md:flex-row md:items-center" action="#">
-          <p className="flex-1 text-[24px] leading-[normal] uppercase">Subscribe us</p>
-          <div className="flex flex-1 gap-3">
-            <label htmlFor="footer-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              required
-              placeholder="Your email address"
-              className="min-w-0 flex-1 rounded-[12px] bg-neutral-100 px-6 py-4 text-[16px] leading-[normal] placeholder:text-black focus:outline-2 focus:outline-black"
-            />
-            <button
-              type="submit"
-              className="cursor-pointer rounded-[12px] bg-black px-6 py-4 text-[16px] leading-[normal] text-white hover:bg-neutral-800"
-            >
-              Subscribe
-            </button>
-          </div>
-        </form>
+        <NewsletterForm />
 
         <hr className="border-t border-black/10" />
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-8 lg:flex lg:justify-center">
-          <div className="flex flex-1 flex-col gap-[10px]">
-            <p className="text-[16px] leading-[1.5] font-bold uppercase">Shop</p>
-            <ul className="text-[14px] leading-[1.9]">
-              {shopLinks.map((l) => (
-                <li key={l}>
-                  <Link href={slug(l)} className="hover:underline">
-                    {l}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-1 flex-col gap-[10px]">
-            <p className="text-[16px] leading-[1.5] font-bold">NAVIGATION</p>
-            <ul className="flex flex-col gap-3 text-[16px] leading-[1.6] whitespace-nowrap lg:w-[220px]">
-              {navLinks.map((l) => (
-                <li key={l}>
-                  <Link href={slug(l)} className="hover:underline">
-                    {l}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3 text-[16px] lg:w-[269px]">
-            <p className="leading-[1.5] font-bold">SERVICES</p>
-            {serviceLinks.map((l) => (
-              <Link key={l} href={slug(l)} className="leading-[1.6] hover:underline">
-                {l}
-              </Link>
-            ))}
-          </div>
-          <div className="flex flex-1 flex-col gap-[10px]">
-            <p className="text-[16px] leading-[1.5] font-bold uppercase">Customer Care</p>
-            <ul className="text-[14px] leading-[1.9]">
-              {careLinks.map((l) => (
-                <li key={l}>
-                  <Link href={slug(l)} className="hover:underline">
-                    {l}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:flex lg:justify-center">
+          {footerColumns.map((col) => (
+            <div
+              key={col.title}
+              className={`flex flex-col gap-[10px] ${col.title === "Services" ? "lg:w-[269px] lg:gap-3" : "lg:flex-1"}`}
+            >
+              <p className="text-[16px] leading-[1.5] font-bold uppercase">{col.title}</p>
+              <ul
+                className={
+                  col.size === "sm"
+                    ? "text-[14px] leading-[1.9]"
+                    : `flex flex-col gap-3 text-[16px] leading-[1.6] ${col.title === "Navigation" ? "lg:w-[220px]" : ""}`
+                }
+              >
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="hover:underline">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
 
       <div className="bg-black py-2">

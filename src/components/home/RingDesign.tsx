@@ -1,7 +1,10 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import Link from "next/link";
-import Button from "../Button";
+import { useState } from "react";
+import DesignPanel from "../design/DesignPanel";
+import { ringImage, ringStyles } from "@/lib/ring-styles";
 
 const steps = [
   { icon: "/images/icons/step-01.svg", label: "Pick a starting style" },
@@ -9,33 +12,17 @@ const steps = [
   { icon: "/images/icons/step-03.svg", label: "Finalize with our designer" },
 ];
 
-type Ring = { name: string; slug: string; ext?: string; w?: number; h?: number };
-
-/* Image sizes follow the Figma cards (230×100 by default). */
-const rings: Ring[] = [
-  { name: "Halo", slug: "halo" },
-  { name: "Bridal Set", slug: "bridal-set" },
-  { name: "Colored Gemstone", slug: "colored-gemstone" },
-  { name: "Cushion Halo", slug: "cushion-halo", w: 150, h: 72 },
-  { name: "Birthstone", slug: "birthstone" },
-  { name: "Toi et Moi", slug: "toi-et-moi" },
-  { name: "Solitaire", slug: "solitaire", w: 133, h: 63 },
-  { name: "Bypass", slug: "bypass" },
-  { name: "Three-Stone", slug: "three-stone" },
-  { name: "Two-Tone", slug: "two-tone" },
-  { name: "Oval Halo", slug: "oval-halo" },
-  { name: "East-West Emerald", slug: "east-west-emerald" },
-];
-
 export default function RingDesign() {
+  // null = closed; "" = open at step 1 with no style; otherwise the chosen style.
+  const [panelStyle, setPanelStyle] = useState<string | null>(null);
+
   return (
-    <section className="bg-surface">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-4 py-20 md:px-20">
+    <section id="design-your-ring" className="scroll-mt-4 bg-surface">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-20 md:px-10 lg:px-20">
         <div className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Personalized Ring Design</h2>
           <p className="text-[16px] leading-[1.5]">
-            Start with a style you love, then make it yours. Every ring below can be customized with the stone, metal,
-            and details you choose.
+            Start with a style you love, then make it yours. Every ring below can be customized with the stone, metal, and details you choose.
           </p>
         </div>
 
@@ -52,29 +39,41 @@ export default function RingDesign() {
         </ol>
 
         <div className="grid w-full grid-cols-2 gap-4 lg:grid-cols-4">
-          {rings.map((r) => (
-            <Link
+          {ringStyles.map((r) => (
+            <button
               key={r.slug}
-              href={`/custom-jewelry/${r.slug}`}
-              className="group flex h-[168px] flex-col items-center justify-center gap-[14px] rounded-[8px] bg-white px-3 py-6 transition-shadow hover:shadow-[0_0_0_1px_#000]"
+              type="button"
+              onClick={() => setPanelStyle(r.name)}
+              aria-label={`Start with the ${r.name} style`}
+              className="group relative flex h-[168px] cursor-pointer flex-col items-center justify-center gap-[14px] rounded-[8px] bg-white px-3 py-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_1.5px_#000,0_12px_24px_rgba(0,0,0,0.12)] focus-visible:shadow-[0_0_0_1.5px_#000] focus-visible:outline-none"
             >
-              <span className="flex h-[100px] w-full items-center justify-center">
+              <span className="flex h-[100px] w-full items-center justify-center transition-transform duration-300 group-hover:-translate-y-2">
                 <Image
-                  src={`/images/rings/${r.slug}.png`}
+                  src={ringImage(r.slug)}
                   alt={`${r.name} ring`}
                   width={r.w ?? 230}
                   height={r.h ?? 100}
-                  className="max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-full w-auto max-w-full object-contain"
                   style={{ height: r.h ?? 100 }}
                 />
               </span>
-              <span className="text-[14px] leading-[1.5] font-bold whitespace-nowrap">{r.name}</span>
-            </Link>
+              <span className="text-[14px] leading-[1.5] font-bold whitespace-nowrap transition-transform duration-300 group-hover:-translate-y-2">
+                {r.name}
+              </span>
+            </button>
           ))}
         </div>
 
-        <Button href="/custom-jewelry/appointment">Book a Design Appointment</Button>
+        <button
+          type="button"
+          onClick={() => setPanelStyle("")}
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[12px] bg-black px-6 py-4 text-[16px] leading-[normal] font-bold whitespace-nowrap text-white transition-colors hover:bg-neutral-800"
+        >
+          Book a Design Appointment
+        </button>
       </div>
+
+      {panelStyle !== null && <DesignPanel initialStyle={panelStyle || undefined} onClose={() => setPanelStyle(null)} />}
     </section>
   );
 }

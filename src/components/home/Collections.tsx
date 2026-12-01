@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
 import ArrowControls from "../ArrowControls";
+import { LoopTrack, useLoopCarousel } from "../useLoopCarousel";
 
 type Collection = {
   label: string;
@@ -44,12 +44,11 @@ const collections: Collection[] = [
 ];
 
 export default function Collections() {
-  const track = useRef<HTMLDivElement>(null);
-  const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 332, behavior: "smooth" });
+  const carousel = useLoopCarousel(collections.length);
 
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pt-16 pb-20 md:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-5 pt-16 pb-20 md:px-10 lg:px-20">
         <div className="flex items-center justify-between gap-6">
           <div className="flex flex-col gap-3">
             <h2 className="heading-xl text-balance">Explore Jewelry by Collection</h2>
@@ -58,33 +57,39 @@ export default function Collections() {
             </p>
           </div>
           <div className="hidden md:block">
-            <ArrowControls onPrev={() => scroll(-1)} onNext={() => scroll(1)} />
+            <ArrowControls onPrev={carousel.prev} onNext={carousel.next} />
           </div>
         </div>
-        <div
-          ref={track}
-          className="no-scrollbar -mr-4 flex snap-x gap-4 overflow-x-auto md:mr-[calc(-80px-var(--bleed))] md:pr-[calc(80px+var(--bleed))]"
-        >
-          {collections.map((c) => (
+        <LoopTrack
+          carousel={carousel}
+          items={collections}
+          label="Jewelry collections"
+          className="-mr-5 md:-mr-10 lg:mr-[calc(-80px-var(--bleed))]"
+          gapClassName="gap-4"
+          // Figma at 1440: four 316px cards and a 32px slice of the fifth at the screen edge.
+          // Widths are fractions of the track so the same composition holds at every desktop width.
+          itemClassName="w-[75%] md:w-[calc((100%-80px)/2.5)] lg:w-[calc((100%-96px)/4)]"
+          render={(c) => (
             <Link
-              key={c.label}
               href={c.href}
-              className="group relative h-[361.575px] w-[280px] shrink-0 snap-start overflow-hidden rounded-[5px] bg-[#c8c8c8] md:w-[316.247px]"
+              draggable={false}
+              className="group relative block aspect-[316.247/361.575] w-full overflow-hidden rounded-[5px] bg-[#c8c8c8]"
             >
               <Image
                 src={c.src}
                 alt={c.label}
                 fill
-                sizes="317px"
+                sizes="440px"
+                draggable={false}
                 className={`object-cover transition-transform duration-500 group-hover:scale-105 ${c.imgClass ?? ""}`}
               />
               {c.overlay && <span aria-hidden className="absolute inset-0" style={{ backgroundImage: c.overlay }} />}
-              <span className="absolute top-[314.89px] left-6 text-[18px] leading-[normal] font-bold whitespace-nowrap text-white">
+              <span className="absolute bottom-[25px] left-6 text-[18px] leading-[normal] font-bold whitespace-nowrap text-white">
                 {c.label}
               </span>
             </Link>
-          ))}
-        </div>
+          )}
+        />
       </div>
     </section>
   );
