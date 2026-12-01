@@ -165,15 +165,17 @@ export default function Footer() {
               </div>
             </div>
           </div>
-          <a
-            href={site.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open map to 800 Broadway Ave, Lorain, OH"
-            className="relative h-[347px] w-full shrink-0 overflow-hidden rounded-[16px] lg:w-[366px]"
-          >
-            <Image src="/images/map.png" alt="Map of Marzavas & Son Jewelers location" fill sizes="366px" className="object-cover" />
-          </a>
+          {/* Live Google Map (keyless embed) */}
+          <div className="relative h-[347px] w-full shrink-0 overflow-hidden rounded-[16px] bg-neutral-100 lg:w-[366px]">
+            <iframe
+              title="Map of Marzavas & Son Jewelers, 800 Broadway Ave, Lorain, OH"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(`${site.name}, ${fullAddress}`)}&z=16&output=embed`}
+              className="absolute inset-0 size-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
 
         <hr className="border-t border-black/10" />
