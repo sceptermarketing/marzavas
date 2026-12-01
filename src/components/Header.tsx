@@ -54,7 +54,7 @@ export default function Header() {
       <div className="relative bg-white pt-3 pb-4">
         <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between px-5 laptop:px-10 desktop:px-[56px]">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
-            <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[34px] w-auto md:h-[41.29px]" />
+            <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[30px] w-auto md:h-[36px]" />
           </Link>
           {/* Nav sits centred in the space between the logo and the actions. */}
           <div className="hidden min-w-0 flex-1 justify-center px-7 xl:flex">
