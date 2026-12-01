@@ -1,0 +1,93 @@
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import Button from "../Button";
+import Icon, { icons } from "../Icon";
+
+const steps = [
+  {
+    num: "/images/icons/num-01.svg",
+    w: 32.717,
+    h: 24.128,
+    title: "Consultation",
+    text: "Share your ideas, inspiration, budget, and timeline. Bring a photo, a sketch, or a family piece.",
+  },
+  {
+    num: "/images/icons/num-02.svg",
+    w: 36.501,
+    h: 24.603,
+    title: "Design",
+    text: "We sketch and refine every detail with you, from the setting to the stones and metal.",
+  },
+  {
+    num: "/images/icons/num-03.svg",
+    w: 35.797,
+    h: 36.095,
+    title: "Handcrafted",
+    text: "Your piece is crafted, finished, and fitted, ready to be worn and passed down.",
+  },
+];
+
+const highlights = ["Personalized designs", "Thoughtful craftsmanship", "Jewelry made meaningful"];
+
+export default function CustomProcess() {
+  return (
+    <section>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch gap-8 px-4 py-12 md:px-20 lg:flex-row lg:gap-0">
+        <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-12 md:px-[72px] md:py-20 lg:h-[596px]">
+          <p className="font-arimo text-[12px] leading-[normal] font-bold tracking-[2.88px] whitespace-nowrap text-black/60">
+            HOW CUSTOM DESIGN WORKS
+          </p>
+          <div className="h-7" />
+          <ol className="flex w-full flex-col">
+            {steps.map((s, i) => (
+              <li
+                key={s.title}
+                className={`flex items-start gap-8 py-7 ${i > 0 ? "border-t border-black/[0.12]" : ""}`}
+              >
+                <img src={s.num} alt={`0${i + 1}`} style={{ width: s.w, height: s.h }} className="shrink-0" />
+                <div className="flex flex-1 flex-col gap-2">
+                  <h3 className="font-serif text-[28px] leading-[1.1] font-bold">{s.title}</h3>
+                  <p className="text-[16px] leading-[1.5]">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="flex items-center lg:h-[596px] lg:w-[597px] lg:p-20">
+          <div className="flex w-full flex-col items-start gap-4 lg:w-[381px]">
+            <h2 className="heading-xl">
+              Your Vision.
+              <br />
+              Beautifully Crafted.
+            </h2>
+            <p className="text-[16px] leading-[1.5]">
+              Turn your ideas into something extraordinary. Our team helps you create personalized jewelry with the
+              details, gemstones, and style that make it uniquely yours.
+            </p>
+            <ul className="flex w-full flex-col">
+              {highlights.map((h) => (
+                <li key={h} className="flex h-[34px] items-center gap-[14px] py-[13px]">
+                  <span aria-hidden className="flex size-[7.071px] items-center justify-center">
+                    <span className="size-[5px] rotate-45 bg-black" />
+                  </span>
+                  <span className="text-[16px] leading-[1.6]">{h}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button href="/custom-jewelry">Start Your Design</Button>
+              <Link
+                href="/contact"
+                className="flex h-[52px] items-center justify-center gap-[10px] rounded-[12px] px-2 py-4 text-[16px] leading-[normal] font-bold hover:opacity-70"
+              >
+                Talk to Designer
+                <Icon {...icons.arrowRightBold} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

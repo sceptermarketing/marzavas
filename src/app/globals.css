@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens from Figma "Marzava V4 – Refined" */
+@theme inline {
+  --color-ink: #000000;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-surface: #f6f6f6;
+  --color-faq: rgba(32, 40, 36, 0.05);
+  --color-charcoal: #1d1c1c;
+  --color-review-name: #2f2f2f;
+  --color-heritage: #434649;
+
+  /* Figma uses Helvetica for body/UI text */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-gilda: var(--font-gilda), "Gilda Display", Georgia, serif;
+  --font-arimo: var(--font-arimo), Arimo, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+}
+
+/* Section heading: Cormorant Garamond Bold 48px */
+.heading-xl {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: normal;
+}
+
+@media (max-width: 767px) {
+  .heading-xl {
+    font-size: 36px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
