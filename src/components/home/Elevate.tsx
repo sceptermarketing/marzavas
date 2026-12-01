@@ -14,7 +14,7 @@ export default function Elevate() {
         sizes="100vw"
         className="object-cover"
       />
-      <div className="relative mx-auto flex min-h-[640px] w-full max-w-[1920px] items-center justify-end py-12 pl-5 lg:pl-0">
+      <div className="relative mx-auto flex w-full max-w-[1920px] items-center justify-end py-12 pl-5 md:py-16 lg:min-h-[640px] lg:py-12 lg:pl-0">
         {/* Panel keeps Figma's 751/1440 share and stays flush with the viewport's right edge */}
         <div className="relative flex w-full max-w-[751px] flex-col items-start justify-center gap-4 rounded-l-[8px] bg-white px-6 py-12 md:px-12 md:py-20 lg:mr-[calc(-1*var(--bleed))] lg:w-[calc(52.15%+var(--bleed))] lg:max-w-none lg:pr-[calc(48px+var(--bleed))]">
           <h2 className="heading-xl max-w-[655px] text-balance">Elevate Your Everyday Look with Stunning Jewelry</h2>

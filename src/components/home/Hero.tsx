@@ -97,20 +97,20 @@ export default function Hero() {
             aria-label={`${i + 1} of ${count}`}
             aria-hidden={i !== active}
             inert={i !== active ? true : undefined}
-            className={`absolute inset-0 flex flex-col items-start justify-center gap-4 px-5 py-20 transition-all duration-700 ease-out md:px-10 lg:px-20 ${
+            className={`absolute inset-0 flex flex-col items-start justify-center gap-4 px-5 py-20 transition-all duration-700 ease-out laptop:px-10 desktop:px-20 ${
               i === active ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
             }`}
           >
             <div className="flex w-full max-w-[563px] flex-col gap-3 text-white">
               {/* Only the visible slide carries the page's h1 */}
               {i === active ? (
-                <h1 className="font-serif text-[40px] leading-[1.2] font-bold tracking-[0.56px] md:text-[56px]">
+                <h1 className="font-serif text-[38px] leading-[1.2] font-bold tracking-[0.56px] md:text-[56px]">
                   {s.title[0]}
                   <br />
                   {s.title[1]}
                 </h1>
               ) : (
-                <p className="font-serif text-[40px] leading-[1.2] font-bold tracking-[0.56px] md:text-[56px]">
+                <p className="font-serif text-[38px] leading-[1.2] font-bold tracking-[0.56px] md:text-[56px]">
                   {s.title[0]}
                   <br />
                   {s.title[1]}
@@ -125,7 +125,7 @@ export default function Hero() {
         ))}
 
         {/* Slide indicators */}
-        <div className="absolute bottom-[61px] left-5 flex items-center gap-2 md:left-auto md:right-[116px]">
+        <div className="absolute bottom-[61px] left-5 flex items-center gap-2 md:left-auto md:right-14 laptop:right-[76px] desktop:right-[116px]">
           {slides.map((_, i) => (
             <button
               key={i}

@@ -48,7 +48,7 @@ export default function Collections() {
 
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-5 pt-16 pb-20 md:px-10 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-5 py-12 md:py-16 lg:pb-20 laptop:px-10 desktop:px-20">
         <div className="flex items-center justify-between gap-6">
           <div className="flex flex-col gap-3">
             <h2 className="heading-xl text-balance">Explore Jewelry by Collection</h2>
@@ -64,7 +64,7 @@ export default function Collections() {
           carousel={carousel}
           items={collections}
           label="Jewelry collections"
-          className="-mr-5 md:-mr-10 lg:mr-[calc(-80px-var(--bleed))]"
+          className="-mr-5 laptop:-mr-10 desktop:mr-[calc(-80px-var(--bleed))]"
           gapClassName="gap-4"
           // Figma at 1440: four 316px cards and a 32px slice of the fifth at the screen edge.
           // Widths are fractions of the track so the same composition holds at every desktop width.

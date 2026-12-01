@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Side padding steps: 20px up to 1024px, 40px up to 1366px, Figma padding above. */
+@theme {
+  --breakpoint-laptop: 64.0625rem; /* 1025px */
+  --breakpoint-desktop: 85.4375rem; /* 1367px */
+}
+
 /* Design tokens from Figma "Marzava V4 – Refined" */
 @theme inline {
   --color-ink: #000000;
@@ -43,7 +49,7 @@ body {
 
 @media (max-width: 767px) {
   .heading-xl {
-    font-size: 36px;
+    font-size: 32px;
   }
 }
 

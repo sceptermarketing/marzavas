@@ -23,7 +23,7 @@ export default function Faq({
 
   return (
     <section className="bg-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pt-10 pb-20 md:px-10 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pt-0 pb-12 md:pb-16 lg:pt-10 lg:pb-20 laptop:px-10 desktop:px-20">
         <div className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">{title}</h2>
           {intro && <p className="text-[16px] leading-[1.5]">{intro}</p>}

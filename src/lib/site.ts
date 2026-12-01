@@ -90,10 +90,9 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const footerColumns: { title: string; size: "sm" | "md"; links: NavLink[] }[] = [
+export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Shop",
-    size: "sm",
     links: [
       { label: "Engagement Rings", href: "/wedding/engagement-rings" },
       { label: "Wedding Bands", href: "/wedding/wedding-bands" },
@@ -105,12 +104,10 @@ export const footerColumns: { title: string; size: "sm" | "md"; links: NavLink[]
   },
   {
     title: "Navigation",
-    size: "md",
     links: mainNav.map(({ label, href }) => ({ label, href })),
   },
   {
     title: "Services",
-    size: "md",
     links: [
       { label: "Custom Jewelry Design", href: "/custom-jewelry" },
       { label: "Jewelry Repair", href: "/services/jewelry-repair" },
@@ -119,7 +116,6 @@ export const footerColumns: { title: string; size: "sm" | "md"; links: NavLink[]
   },
   {
     title: "Customer Care",
-    size: "sm",
     links: [
       { label: "FAQs", href: "/faqs" },
       { label: "Ring Sizing", href: "/ring-sizing" },

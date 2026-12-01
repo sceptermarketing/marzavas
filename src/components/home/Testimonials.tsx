@@ -29,7 +29,7 @@ export default function Testimonials() {
 
   return (
     <section className="bg-neutral-100">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-20 md:px-10 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div className="flex w-full flex-col gap-3 md:flex-row md:items-end">
           <div className="flex flex-1 flex-col gap-3">
             <p className="text-[16px] leading-[1.5]">Testimonials</p>

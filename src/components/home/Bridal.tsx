@@ -44,8 +44,8 @@ export default function Bridal() {
 
   return (
     <section>
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch pt-10 pb-20 lg:flex-row lg:pr-20">
-        <div className="flex min-w-0 flex-col justify-center gap-12 px-5 py-12 md:px-10 lg:flex-1 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch pt-0 pb-12 md:pb-16 lg:pt-10 lg:pb-20 lg:flex-row lg:pr-5 laptop:pr-10 desktop:pr-20">
+        <div className="flex min-w-0 flex-col justify-center gap-12 px-5 pt-0 pb-8 lg:py-12 laptop:px-10 lg:flex-1 desktop:px-20">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex flex-1 flex-col gap-3">
               <h2 className="heading-xl">Bridal, Your Way</h2>
@@ -70,7 +70,7 @@ export default function Bridal() {
             label="Bridal rings"
             // As in Figma: the previous card peeks in 38px from the left edge, then three full cards
             // end flush with the column's right edge.
-            className="-ml-5 pl-[42px] md:-ml-10 md:pl-[62px] lg:ml-[calc(-80px-var(--bleed))] lg:pl-[calc(62px+var(--bleed))]"
+            className="-ml-5 pl-[42px] laptop:-ml-10 laptop:pl-[62px] desktop:ml-[calc(-80px-var(--bleed))] desktop:pl-[calc(62px+var(--bleed))]"
             gapClassName="gap-6"
             itemClassName="w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
             render={(p) => (
@@ -99,7 +99,7 @@ export default function Bridal() {
           </div>
         </div>
 
-        <div className="relative mx-5 h-[420px] overflow-hidden rounded-[12px] lg:mx-0 lg:h-auto lg:w-[38.16%] lg:shrink-0">
+        <div className="relative mx-5 h-[420px] overflow-hidden rounded-[12px] lg:mx-0 lg:h-[440px] lg:w-[38.16%] lg:shrink-0 lg:self-center desktop:h-auto desktop:self-stretch">
           <Image
             src="/images/bridal-photo.jpg"
             alt="Bride and groom under a veil"

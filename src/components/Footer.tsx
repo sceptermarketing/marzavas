@@ -58,9 +58,9 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="bg-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 pt-16 pb-8 md:px-10 lg:px-[120px] lg:pt-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 pt-12 pb-8 md:pt-16 laptop:px-10 desktop:px-[120px] lg:pt-20">
         {/* CTA banner */}
-        <div className="relative flex min-h-[401px] flex-col items-start justify-center gap-6 overflow-hidden rounded-[24px] p-8 md:p-20">
+        <div className="relative flex min-h-[401px] flex-col items-center justify-center gap-6 text-center md:items-start md:text-left overflow-hidden rounded-[24px] p-8 md:p-20">
           <Image
             src="/images/cta-banner.png"
             alt=""
@@ -71,17 +71,17 @@ export default function Footer() {
           <p className="relative font-serif text-[34px] leading-[normal] font-bold text-white md:text-[44px]">
             Find Jewelry That Looks Like You
           </p>
-          <div className="relative flex flex-wrap items-center gap-4 md:gap-6">
+          <div className="relative flex w-full max-w-[320px] flex-col items-stretch gap-4 md:w-auto md:max-w-none md:flex-row md:flex-wrap md:items-center md:gap-6">
             <Link
               href="/virtual-appointment"
-              className="flex items-center justify-center gap-1 rounded-[12px] bg-white px-6 py-4 text-[16px] leading-[normal] font-bold hover:bg-neutral-100"
+              className="flex w-full items-center justify-center gap-1 rounded-[12px] bg-white px-6 py-4 text-[16px] leading-[normal] font-bold hover:bg-neutral-100 md:w-auto"
             >
               <Icon {...icons.speakerBold} />
               Virtual Appointment
             </Link>
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-1 rounded-[12px] bg-white px-6 py-4 text-[16px] leading-[normal] font-bold hover:bg-neutral-100"
+              className="flex w-full items-center justify-center gap-1 rounded-[12px] bg-white px-6 py-4 text-[16px] leading-[normal] font-bold hover:bg-neutral-100 md:w-auto"
             >
               <Icon {...icons.callBold} />
               Contact Us
@@ -100,8 +100,8 @@ export default function Footer() {
                 height={90}
                 className="h-[89.724px] w-[128.715px] object-cover"
               />
-              <h2 className="font-serif text-[34px] leading-[normal] font-bold uppercase md:text-[44px]">
-                We would love to see you!
+              <h2 className="heading-xl">
+                We Would Love to See You!
               </h2>
               <p className="max-w-[527px] text-[16px] leading-[1.5]">
                 Explore our collection, get expert guidance, or discuss a custom design we’re here to make your
@@ -188,16 +188,11 @@ export default function Footer() {
           {footerColumns.map((col) => (
             <div
               key={col.title}
-              className={`flex flex-col gap-[10px] ${col.title === "Services" ? "lg:w-[269px] lg:gap-3" : "lg:flex-1"}`}
+              className={`flex flex-col gap-3 ${col.title === "Services" ? "lg:w-[269px]" : "lg:flex-1"}`}
             >
               <p className="text-[16px] leading-[1.5] font-bold uppercase">{col.title}</p>
-              <ul
-                className={
-                  col.size === "sm"
-                    ? "text-[14px] leading-[1.9]"
-                    : `flex flex-col gap-3 text-[16px] leading-[1.6] ${col.title === "Navigation" ? "lg:w-[220px]" : ""}`
-                }
-              >
+              {/* One link style for every column */}
+              <ul className={`flex flex-col gap-2 text-[16px] leading-[1.5] ${col.title === "Navigation" ? "lg:w-[220px]" : ""}`}>
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <Link href={l.href} className="hover:underline">

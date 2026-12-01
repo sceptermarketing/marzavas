@@ -52,7 +52,7 @@ export default function Header() {
 
       {/* Main nav */}
       <div className="relative bg-white pt-3 pb-4">
-        <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between px-5 md:px-10 lg:px-[56px]">
+        <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between px-5 laptop:px-10 desktop:px-[56px]">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
             <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[34px] w-auto md:h-[41.29px]" />
           </Link>
@@ -199,7 +199,7 @@ export default function Header() {
 
 function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
   return (
-    <div className="mx-auto flex w-full max-w-[1920px] gap-16 px-[56px] py-10">
+    <div className="mx-auto flex w-full max-w-[1920px] gap-16 px-10 desktop:px-[56px] py-10">
       <div className="flex-1">
         <p className="mb-4 text-[12px] font-bold tracking-[2.88px] text-black/60 uppercase">{item.label}</p>
         <ul className="grid grid-cols-2 gap-x-12 gap-y-1">

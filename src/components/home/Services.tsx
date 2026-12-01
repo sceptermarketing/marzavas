@@ -42,7 +42,7 @@ const services = [
 export default function Services() {
   return (
     <section className="bg-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-20 md:px-10 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <h2 className="heading-xl w-full">More Than Jewelry</h2>
         <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:flex lg:gap-8">
           {services.map((s, i) => (

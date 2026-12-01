@@ -32,17 +32,17 @@ const highlights = ["Personalized designs", "Thoughtful craftsmanship", "Jewelry
 export default function CustomProcess() {
   return (
     <section>
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch gap-8 px-5 py-12 md:px-10 lg:px-20 lg:flex-row lg:gap-0">
-        <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-12 md:px-[72px] md:py-20 lg:h-[596px]">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch gap-8 px-5 py-12 md:py-16 lg:py-12 laptop:px-10 desktop:px-20 lg:flex-row lg:gap-0">
+        <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-10 md:px-12 md:py-12 lg:px-10 lg:py-10 desktop:h-[596px] desktop:px-[72px] desktop:py-20">
           <p className="shrink-0 text-[12px] leading-[normal] font-bold tracking-[2.88px] whitespace-nowrap text-black/60">
             HOW CUSTOM DESIGN WORKS
           </p>
-          <div aria-hidden className="h-7 shrink-0" />
+          <div aria-hidden className="h-4 shrink-0 desktop:h-7" />
           <ol className="flex w-full shrink-0 flex-col">
             {steps.map((s, i) => (
               <li
                 key={s.title}
-                className={`flex items-start gap-8 py-7 ${i > 0 ? "border-t border-black/[0.12]" : ""}`}
+                className={`flex items-start gap-6 py-5 last:pb-0 desktop:gap-8 desktop:py-7 desktop:last:pb-7 ${i > 0 ? "border-t border-black/[0.12]" : ""}`}
               >
                 <img src={s.num} alt={`0${i + 1}`} style={{ width: s.w, height: s.h }} className="shrink-0" />
                 <div className="flex flex-1 flex-col gap-2">
@@ -54,8 +54,8 @@ export default function CustomProcess() {
           </ol>
         </div>
 
-        <div className="flex items-center lg:h-[596px] lg:w-[46.64%] lg:shrink-0 lg:p-20">
-          <div className="flex w-full flex-col items-start gap-4 lg:w-[381px]">
+        <div className="flex items-center desktop:h-[596px] lg:w-[46.64%] lg:shrink-0 lg:py-10 lg:pr-0 lg:pl-12 desktop:p-20">
+          <div className="flex w-full flex-col items-start gap-4 desktop:w-[381px]">
             <h2 className="heading-xl">
               Your Vision.
               <br />
@@ -63,7 +63,7 @@ export default function CustomProcess() {
             </h2>
             <p className="text-[16px] leading-[1.5]">
               Turn your ideas into something extraordinary. Our team helps you create personalized jewelry with the
-              details, gemstones, and style that <br className="hidden lg:block" />
+              details, gemstones, and style that <br className="hidden desktop:block" />
               make it uniquely yours.
             </p>
             <ul className="flex w-full flex-col">

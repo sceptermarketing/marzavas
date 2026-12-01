@@ -18,7 +18,7 @@ export default function RingDesign() {
 
   return (
     <section id="design-your-ring" className="scroll-mt-4 bg-surface">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-20 md:px-10 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Personalized Ring Design</h2>
           <p className="text-[16px] leading-[1.5]">
@@ -26,14 +26,14 @@ export default function RingDesign() {
           </p>
         </div>
 
-        <ol className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
+        <ol className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-4 desktop:gap-6">
           {steps.map((s, i) => (
-            <li key={s.label} className="flex items-center gap-6">
+            <li key={s.label} className="flex items-center gap-4 desktop:gap-6">
               <span className="flex items-center gap-3">
                 <img src={s.icon} alt={`Step ${i + 1}`} className="size-9" />
                 <span className="text-[16px] leading-[1.5] font-bold whitespace-nowrap">{s.label}</span>
               </span>
-              {i < steps.length - 1 && <span aria-hidden className="hidden h-px w-14 bg-black/25 md:block" />}
+              {i < steps.length - 1 && <span aria-hidden className="hidden h-px w-10 bg-black/25 lg:block desktop:w-14" />}
             </li>
           ))}
         </ol>
