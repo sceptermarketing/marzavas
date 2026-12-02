@@ -2,15 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "../Button";
 import Icon, { icons } from "../Icon";
-
-type RingDesign = { name: string; slug: string; text: string; image: string };
-
-const designs: RingDesign[] = [
-  { name: "Two-tone solitaire", slug: "two-tone-solitaire", text: "A delicate contrast, a distinctive detail.", image: "/images/engagement/two-tone-solitaire.jpg" },
-  { name: "Vintage-inspired pavé", slug: "vintage-inspired-pave", text: "Intricate detail with a timeless feel.", image: "/images/engagement/vintage-pave.jpg" },
-  { name: "Two-tone pavé", slug: "two-tone-pave", text: "Two tones meet a little extra brilliance.", image: "/images/engagement/two-tone-pave.jpg" },
-  { name: "Classic solitaire", slug: "classic-solitaire", text: "A simple setting. An unmistakable spark.", image: "/images/engagement/classic-solitaire.jpg" },
-];
+import { engagementRings as designs, ringHref } from "@/lib/engagement-rings";
 
 /* The Figma grid repeats the four designs across three rows. */
 const rows = 3;
@@ -32,12 +24,12 @@ export default function RingCollection() {
             {designs.map((d) => (
               <li key={d.slug}>
                 <Link
-                  href={`/wedding/engagement-rings/${d.slug}`}
+                  href={ringHref(d.slug)}
                   className="group flex h-full flex-col gap-3 rounded-[16px] bg-surface p-2.5 sm:p-3 lg:h-[313px]"
                 >
                   <span className="relative h-[140px] w-full shrink-0 overflow-hidden rounded-[12px] bg-white sm:h-[194px] lg:h-auto lg:flex-1">
                     <Image
-                      src={d.image}
+                      src={d.card}
                       alt={`${d.name} engagement ring`}
                       fill
                       sizes="(min-width: 1024px) 278px, 45vw"

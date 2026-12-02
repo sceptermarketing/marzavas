@@ -1,0 +1,143 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import Icon, { icons } from "../Icon";
+import { site } from "@/lib/site";
+import type { EngagementRing } from "@/lib/engagement-rings";
+
+const metals = [
+  { name: "White gold", swatch: "/images/icons/metal-white-gold.svg" },
+  { name: "Yellow gold", swatch: "/images/icons/metal-yellow-gold.svg" },
+  { name: "Rose gold", swatch: "/images/icons/metal-rose-gold.svg" },
+];
+/* US ring sizes 3–13 in half sizes. */
+const sizes = Array.from({ length: 21 }, (_, i) => String(3 + i / 2));
+
+const DownArrow = () => <Icon {...icons.arrowRightBold} className="rotate-90" />;
+
+/** Figma "Classic solitaire — Product detail" › Product overview (2026:18760). */
+export default function ProductOverview({ ring }: { ring: EngagementRing }) {
+  const [metal, setMetal] = useState(metals[0].name);
+  const [size, setSize] = useState("");
+
+  return (
+    <section className="bg-surface">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 pt-8 pb-12 md:pt-12 md:pb-16 lg:flex-row lg:items-start lg:pt-16 lg:pb-20 laptop:px-10 desktop:px-20">
+        {/* Gallery */}
+        <div data-reveal="left" className="flex flex-col gap-4 lg:w-[55%] lg:shrink-0">
+          <div className="flex aspect-[704/584] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white lg:aspect-auto lg:h-[584px]">
+            <div className="relative aspect-[664/374] w-[94.3%]">
+              <Image src={ring.photo} alt={`${ring.name} engagement ring`} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
+            </div>
+          </div>
+          <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  Design inspiration`}</p>
+          <p className="font-serif text-[24px] leading-[1.2] font-bold md:text-[28px]">Every love story is different. Your ring should be, too.</p>
+          <p className="max-w-[650px] text-[14px] leading-[1.5]">
+            Shown as design inspiration. Final stone, metal, and setting details are selected with our team.
+          </p>
+        </div>
+
+        {/* Personalize your ring */}
+        <div data-reveal-stagger className="flex min-w-0 flex-1 flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <h1 className="font-serif text-[34px] leading-[1.2] font-bold md:text-[46px]">
+              {ring.title[0]} <br className="hidden md:block" />
+              {ring.title[1]}
+            </h1>
+            <p className="text-[16px] leading-[1.5]">{ring.text}</p>
+            <p className="text-[18px] leading-[1.5] font-bold">Price upon consultation</p>
+            <p className="text-[13px] leading-[1.5]">Personalized to your stone, setting, and metal.</p>
+          </div>
+
+          <span aria-hidden className="h-px w-full bg-[#d8d8d8]" />
+
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-3 text-[14px] leading-[1.45] font-bold whitespace-pre">{"01  Choose your metal"}</legend>
+            <div className="flex gap-[10px]">
+              {metals.map((m) => {
+                const on = metal === m.name;
+                return (
+                  <button
+                    key={m.name}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setMetal(m.name)}
+                    className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-1.5 py-[14px] text-[13px] leading-[1.5] transition-colors sm:gap-[9px] sm:px-3 ${
+                      on ? "bg-black font-bold text-surface" : "bg-white hover:bg-neutral-100"
+                    }`}
+                  >
+                    <img src={m.swatch} alt="" className="size-4 shrink-0" />
+                    <span className="truncate">{m.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[12px] leading-[1.5]">Metal options and availability confirmed in consultation.</p>
+          </fieldset>
+
+          <div className="flex flex-col gap-[10px]">
+            <p className="text-[14px] leading-[1.2] font-bold whitespace-pre">{"02  Make it your own"}</p>
+            <a
+              href="#design-details"
+              className="flex items-center justify-center gap-2 rounded-[12px] bg-white p-4 text-center text-[14px] leading-[1.5] font-bold transition-colors hover:bg-neutral-100"
+            >
+              Choose your center stone with our team
+              <DownArrow />
+            </a>
+            <p className="text-[13px] leading-[1.5]">Explore the shape, size, and details that feel like you.</p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <label className="relative flex w-[76.5%] cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-white p-4 text-[14px] leading-[1.5] font-bold transition-colors focus-within:outline-2 focus-within:outline-black hover:bg-neutral-100">
+              <span>{size ? `Ring size ${size}` : "Select ring size"}</span>
+              <DownArrow />
+              <select
+                aria-label="Ring size"
+                value={size}
+                onChange={(e) => setSize(e.target.value)}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              >
+                <option value="">Select ring size</option>
+                {sizes.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Link href="/ring-sizing" className="text-[14px] leading-[1.5] whitespace-nowrap underline hover:opacity-70">
+              Ring size guide
+            </Link>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <Link
+              href="/contact"
+              className="flex h-[54px] w-full items-center justify-center rounded-[12px] bg-black px-6 text-[16px] leading-[normal] font-bold text-white transition-colors hover:bg-neutral-800"
+            >
+              Request a personalized quote
+            </Link>
+            <p className="text-center text-[12px] leading-[1.5]">Availability and customization: ask in store.</p>
+          </div>
+
+          <span aria-hidden className="h-px w-full bg-[#ddddda]" />
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <p className="text-[14px] leading-[1.5] font-bold whitespace-pre">
+              {"Prefer to talk?  "}
+              <a href={site.phoneHref} className="hover:underline">
+                {site.phone}
+              </a>
+            </p>
+            <p className="text-[13px] leading-[1.5]">
+              Visit us at {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
