@@ -122,3 +122,35 @@ export const historyFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Hand-crafted jewelry, only the highest quality diamonds, and personal service in a comfortable, family atmosphere, built on integrity and a passion for fine jewelry.",
   },
 ];
+
+/** Engagement Rings page FAQs (Figma "Engagement Rings" 2026:18323). */
+export const engagementFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What styles of engagement rings do you offer?",
+    a: "We offer a wide selection of engagement ring styles, ranging from timeless traditional designs to contemporary looks, helping you find a ring that reflects your personal style.",
+  },
+  {
+    q: "Can I customize my engagement ring?",
+    a: "Yes. Start with any design, then choose the stone, setting, and metal with our team in a personal consultation.",
+  },
+  {
+    q: "What metals are available for engagement rings?",
+    a: "We work with white, yellow, and rose gold as well as platinum. Ask our team which metals suit the design you love.",
+  },
+  {
+    q: "Can I choose a traditional or modern engagement ring design?",
+    a: "Absolutely. From classic solitaires to vintage-inspired pavé and two-tone designs, we will help you find the look that feels like you.",
+  },
+  {
+    q: "Can I choose different gemstone settings for my ring?",
+    a: "Yes. We can talk through settings and center stones together, and we hand select diamonds and gemstones for color, brightness, cut, and clarity.",
+  },
+  {
+    q: "Do you offer engagement rings in 14K and 18K gold?",
+    a: "Gold karat options vary by design. Ask our team which settings are available in 14K or 18K gold.",
+  },
+  {
+    q: "How do I get started choosing an engagement ring?",
+    a: "Pick a starting style you love, then book a consultation. We will help you refine the stone, setting, and metal from there.",
+  },
+];
