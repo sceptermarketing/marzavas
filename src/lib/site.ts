@@ -31,7 +31,7 @@ export const site = {
   ],
   // TODO: replace with the client's real profiles.
   socials: [
-    { label: "Facebook", href: "https://www.facebook.com/" },
+    { label: "Facebook", href: "https://www.facebook.com/Marzavas-Sons-Jewelers-140391925997449/" },
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "Pinterest", href: "https://www.pinterest.com/" },
   ],

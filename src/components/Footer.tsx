@@ -50,7 +50,7 @@ const infoIcon = (left: string) => (
 );
 
 const socials = [
-  { label: "Facebook", href: "https://www.facebook.com/", left: "-15.44%" },
+  { label: "Facebook", href: "https://www.facebook.com/Marzavas-Sons-Jewelers-140391925997449/", left: "-15.44%" },
   { label: "Instagram", href: "https://www.instagram.com/", left: "-109.91%" },
   { label: "Pinterest", href: "https://www.pinterest.com/", left: "-201.83%" },
 ];
