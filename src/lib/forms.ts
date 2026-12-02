@@ -39,9 +39,18 @@ export const ringDesignSchema = z.object({
 
 export const newsletterSchema = z.object({ email, company: honeypot });
 
+export const contactSchema = z.object({
+  name,
+  email,
+  phone,
+  message: z.string().trim().max(2000).optional(),
+  company: honeypot,
+});
+
 export const formSchemas = {
   "ring-design": ringDesignSchema,
   newsletter: newsletterSchema,
+  contact: contactSchema,
 } as const;
 
 export type FormName = keyof typeof formSchemas;
@@ -49,6 +58,7 @@ export type FormName = keyof typeof formSchemas;
 export const formTitles: Record<FormName, string> = {
   "ring-design": "Design Your Ring request",
   newsletter: "Newsletter sign-up",
+  contact: "Website inquiry",
 };
 
 /** Posts a form to the API route. Throws with a readable message on failure. */

@@ -16,7 +16,7 @@ export default function CustomHero() {
       cta={{ label: "Start Your Design", href: "#design-your-ring" }}
       image="/images/custom/hero.jpg"
       alt="Loose diamond resting on a hand-drawn ring sketch"
-      mobileFocus="object-[70%_center]"
+      imageClass="object-[70%_center] md:object-center"
     />
   );
 }

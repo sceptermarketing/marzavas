@@ -23,7 +23,7 @@ export default function TestimonialsPage() {
         cta={{ label: "Read Customer Reviews", href: "#testimonials" }}
         image="/images/testimonials/hero.jpg"
         alt="Smiling woman showing her ring"
-        mobileFocus="object-[40%_center]"
+        imageClass="object-[40%_center] md:object-center"
         mirror
       />
       <Testimonials variant="page" />

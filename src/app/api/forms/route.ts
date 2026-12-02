@@ -21,6 +21,7 @@ const labels: Record<string, string> = {
   metal: "Metal",
   style: "Starting style",
   notes: "Notes",
+  message: "Inquiry",
 };
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

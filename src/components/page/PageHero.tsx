@@ -8,14 +8,14 @@ type PageHeroProps = {
   cta: { label: string; href: string };
   image: string;
   alt: string;
-  /** object-position for phones, where the photo is cropped narrow. */
-  mobileFocus?: string;
+  /** object-position classes, e.g. "object-[70%_center] md:object-center" (phones crop the photo narrow). */
+  imageClass?: string;
   /** Flip the photo horizontally, as some Figma frames do. */
   mirror?: boolean;
 };
 
 /** Inner-page hero from the Figma page frames: full-width photo, left shade, copy on the left. */
-export default function PageHero({ eyebrow, title, text, cta, image, alt, mobileFocus = "object-center", mirror = false }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, text, cta, image, alt, imageClass = "object-center", mirror = false }: PageHeroProps) {
   return (
     <section className="relative w-full overflow-hidden">
       <Image
@@ -24,7 +24,7 @@ export default function PageHero({ eyebrow, title, text, cta, image, alt, mobile
         fill
         priority
         sizes="100vw"
-        className={`object-cover ${mobileFocus} ${mirror ? "-scale-x-100" : ""} motion-safe:animate-[hero-zoom_7s_ease-out_both] md:object-center`}
+        className={`object-cover ${imageClass} ${mirror ? "-scale-x-100" : ""} motion-safe:animate-[hero-zoom_7s_ease-out_both]`}
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/60 to-[rgba(102,102,102,0)]" />
       {/* Phones: the photo sits behind the copy, so add a little more shade there */}
