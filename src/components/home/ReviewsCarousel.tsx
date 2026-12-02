@@ -23,7 +23,7 @@ export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
   const carousel = useLoopCarousel(reviews.length);
 
   return (
-    <section className="bg-neutral-100">
+    <section id="testimonials" className="scroll-mt-[110px] bg-neutral-100">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div data-reveal className="flex w-full flex-col gap-3 md:flex-row md:items-end">
           <div className="flex flex-1 flex-col gap-3">

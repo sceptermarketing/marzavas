@@ -40,58 +40,129 @@ export const site = {
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 
 export type NavLink = { label: string; href: string; description?: string };
-export type NavItem = NavLink & { children?: NavLink[]; feature?: { image: string; title: string; href: string } };
+/** A dropdown panel (Figma "Nav" 2043:9413): intro column, link groups, and an editorial card. */
+export type NavPanel = {
+  title: string;
+  intro: string;
+  overview?: NavLink;
+  groups: { title: string; links: NavLink[] }[];
+  feature:
+    | { kind: "image"; image: string; alt: string; title?: string; link?: NavLink; tall?: boolean }
+    | { kind: "card"; eyebrow: string; title: string; text: string; link: NavLink };
+};
+export type NavItem = NavLink & { panel?: NavPanel };
 
-/** Main navigation. Items with children open a dropdown. */
+const exploreCustom: NavLink = { label: "Explore Custom Jewelry", href: "/custom-jewelry" };
+
+/** Main navigation. Items with a panel open a dropdown. */
 export const mainNav: NavItem[] = [
   { label: "Custom Jewelry", href: "/custom-jewelry" },
   {
     label: "Wedding",
     href: "/wedding",
-    children: [
-      { label: "Engagement Rings", href: "/wedding/engagement-rings" },
-      { label: "Wedding Bands", href: "/wedding/wedding-bands" },
-      { label: "Men’s Bands", href: "/wedding/mens-bands" },
-      { label: "Bridal Sets", href: "/wedding/bridal-sets" },
-      { label: "Design Your Ring", href: "/custom-jewelry#design-your-ring" },
-    ],
-    feature: { image: "/images/col-engagement.jpg", title: "Bridal, your way", href: "/wedding" },
+    panel: {
+      title: "Wedding & Engagement",
+      intro: "Find the ring for your next chapter.",
+      overview: { label: "Explore Wedding & Engagement", href: "/wedding" },
+      groups: [
+        {
+          title: "Bridal",
+          links: [
+            { label: "Engagement Rings", href: "/wedding/engagement-rings" },
+            { label: "Women’s Wedding Bands", href: "/wedding/womens-wedding-bands" },
+            { label: "Men’s Wedding Bands", href: "/wedding/mens-wedding-bands" },
+          ],
+        },
+        { title: "Milestones", links: [{ label: "Anniversary", href: "/jewelry/anniversary" }] },
+      ],
+      feature: { kind: "image", image: "/images/nav/wedding.jpg", alt: "Hands with a diamond engagement ring", title: "Make it yours", link: exploreCustom },
+    },
   },
   {
     label: "Jewelry",
     href: "/jewelry",
-    children: [
-      { label: "Necklaces", href: "/jewelry/necklaces" },
-      { label: "Bracelets", href: "/jewelry/bracelets" },
-      { label: "Earrings", href: "/jewelry/earrings" },
-      { label: "Rings", href: "/jewelry/rings" },
-      { label: "Anniversary", href: "/jewelry/anniversary" },
-      { label: "Gifts", href: "/jewelry/gifts" },
-    ],
-    feature: { image: "/images/col-necklaces.jpg", title: "Explore by collection", href: "/collections" },
+    panel: {
+      title: "Fine Jewelry",
+      intro: "Explore the collection by piece.",
+      overview: { label: "Explore All Jewelry", href: "/jewelry" },
+      groups: [
+        {
+          title: "Shop by Piece",
+          links: [
+            { label: "Rings", href: "/jewelry/rings" },
+            { label: "Necklaces", href: "/jewelry/necklaces" },
+            { label: "Bracelets", href: "/jewelry/bracelets" },
+            { label: "Earrings", href: "/jewelry/earrings" },
+          ],
+        },
+      ],
+      feature: { kind: "image", image: "/images/nav/jewelry.jpg", alt: "Layered gold necklaces", title: "A piece with your story", link: exploreCustom },
+    },
   },
   {
     label: "Watches",
     href: "/watches",
-    children: [
-      { label: "Pre-Owned Rolex", href: "/watches/pre-owned-rolex" },
-      { label: "Clock & Watch Repair", href: "/services/clock-watch-repair" },
-    ],
-    feature: { image: "/images/begin-unique.jpg", title: "Careful watch service", href: "/services/clock-watch-repair" },
+    panel: {
+      title: "Watches",
+      intro: "Explore pre-owned Rolex and other watch brands.",
+      overview: { label: "Explore All Watches", href: "/watches" },
+      groups: [
+        {
+          title: "Explore Watches",
+          links: [
+            { label: "Pre-Owned Rolex", href: "/watches/pre-owned-rolex" },
+            { label: "Watch Brands", href: "/watches/brands" },
+          ],
+        },
+        { title: "Watch Care", links: [{ label: "Clock & Watch Repair", href: "/services/clock-watch-repair" }] },
+      ],
+      feature: {
+        kind: "card",
+        eyebrow: "Local Watch Expertise",
+        title: "Looking for a specific watch?",
+        text: "Ask our Lorain team about current availability.",
+        link: { label: "Ask About Availability", href: "/contact" },
+      },
+    },
   },
   {
     label: "Services",
     href: "/services",
-    children: [
-      { label: "Custom Jewelry Design", href: "/custom-jewelry" },
-      { label: "Jewelry Repair", href: "/services/jewelry-repair" },
-      { label: "Clock & Watch Repair", href: "/services/clock-watch-repair" },
-      { label: "Book an Appointment", href: "/appointments" },
-    ],
-    feature: { image: "/images/storefront.jpg", title: "Visit us in Lorain", href: "/contact" },
+    panel: {
+      title: "Jewelry & Watch Services",
+      intro: "Design something new or care for what you own.",
+      overview: { label: "Explore All Services", href: "/services" },
+      groups: [
+        {
+          title: "Repair",
+          links: [
+            { label: "Jewelry Repair", href: "/services/jewelry-repair" },
+            { label: "Clock & Watch Repair", href: "/services/clock-watch-repair" },
+          ],
+        },
+        { title: "Design", links: [{ label: "Custom Jewelry Design", href: "/custom-jewelry" }] },
+      ],
+      feature: { kind: "image", image: "/images/nav/services.jpg", alt: "Loose diamond on a jeweler’s bench", title: "Have a piece in mind?", link: { label: "Contact Us", href: "/contact" } },
+    },
   },
-  { label: "Our Story", href: "/our-story" },
-  { label: "Contact", href: "/contact" },
+  {
+    label: "Our Story",
+    href: "/our-story",
+    panel: {
+      title: "Our Story",
+      intro: "Family owned in Lorain since 1957.",
+      groups: [
+        {
+          title: "Get to Know Us",
+          links: [
+            { label: "About Us", href: "/our-story" },
+            { label: "Testimonials", href: "/#testimonials" },
+          ],
+        },
+      ],
+      feature: { kind: "image", image: "/images/nav/our-story.jpg", alt: "The original Swiss American Jewelers storefront", tall: true },
+    },
+  },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
@@ -108,7 +179,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   },
   {
     title: "Navigation",
-    links: mainNav.map(({ label, href }) => ({ label, href })),
+    links: [...mainNav.map(({ label, href }) => ({ label, href })), { label: "Contact", href: "/contact" }],
   },
   {
     title: "Services",

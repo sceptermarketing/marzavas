@@ -13,6 +13,7 @@
   --color-neutral-200: #e5e5e5;
   --color-neutral-300: #d4d4d4;
   --color-surface: #f6f6f6;
+  --color-hairline: #e3e3e3;
   --color-faq: rgba(32, 40, 36, 0.05);
   --color-charcoal: #1d1c1c;
   --color-review-name: #2f2f2f;
@@ -74,6 +75,11 @@ body {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
+/* Elements waiting to slide in sit off to the side; clip them without breaking the sticky header. */
+body {
+  overflow-x: clip;
+}
+
 /* Scroll-in reveals (see ScrollReveal.tsx). */
 html.reveal-ready [data-reveal] {
   opacity: 0;
