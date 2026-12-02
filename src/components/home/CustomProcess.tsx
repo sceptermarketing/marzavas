@@ -63,7 +63,7 @@ export default function CustomProcess() {
             </h2>
             <p className="text-[16px] leading-[1.5]">
               Turn your ideas into something extraordinary. Our team helps you create personalized jewelry with the
-              details, gemstones, and style that <br className="hidden desktop:block" />
+              details, gemstones, and style that
               make it uniquely yours.
             </p>
             <ul className="flex w-full flex-col">
