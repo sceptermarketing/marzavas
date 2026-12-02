@@ -50,3 +50,27 @@ export const faqs: Faq[] = [
 ];
 
 export const faqsFor = (topic: Faq["topics"][number]) => faqs.filter((f) => f.topics.includes(topic));
+
+/** Custom Jewelry page FAQs (Figma "Custom Jewelry" 2040:7151). */
+export const customJewelryFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What is custom jewelry design?",
+    a: "Custom jewelry design allows you to create a unique piece by choosing your preferred style, setting, precious metals, diamonds, and gemstones.",
+  },
+  {
+    q: "Can I customize a ring to match my personal style?",
+    a: "Yes. Start with any of our ring styles, then choose the center stone, metal, and details together with our designer until it feels entirely yours.",
+  },
+  {
+    q: "What types of custom jewelry can you create?",
+    a: "Engagement rings, wedding bands, anniversary pieces, pendants, earrings, and more. We can also redesign a family piece or reset a stone you already own.",
+  },
+  {
+    q: "How do you select diamonds and gemstones for custom jewelry?",
+    a: "We hand select the diamonds and gemstones for each creation to get the best match of color and brightness and to ensure proper cut and clarity.",
+  },
+  {
+    q: "Is custom-designed jewelry affordable?",
+    a: "Custom designed jewelry is exciting as well as affordable. Share your budget during the consultation and we will design around it.",
+  },
+];

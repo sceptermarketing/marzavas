@@ -12,7 +12,12 @@ const steps = [
   { icon: "/images/icons/step-03.svg", label: "Finalize with our designer" },
 ];
 
-export default function RingDesign() {
+type RingDesignProps = { title?: string; intro?: string };
+
+export default function RingDesign({
+  title = "Personalized Ring Design",
+  intro = "Start with a style you love, then make it yours. Every ring below can be customized with the stone, metal, and details you choose.",
+}: RingDesignProps) {
   // null = closed; "" = open at step 1 with no style; otherwise the chosen style.
   const [panelStyle, setPanelStyle] = useState<string | null>(null);
 
@@ -20,10 +25,8 @@ export default function RingDesign() {
     <section id="design-your-ring" className="scroll-mt-[110px] bg-surface">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div data-reveal-stagger className="flex w-full flex-col items-center gap-4 text-center">
-          <h2 className="heading-xl">Personalized Ring Design</h2>
-          <p className="text-[16px] leading-[1.5]">
-            Start with a style you love, then make it yours. Every ring below can be customized with the stone, metal, and details you choose.
-          </p>
+          <h2 className="heading-xl">{title}</h2>
+          <p className="text-[16px] leading-[1.5]">{intro}</p>
         </div>
 
         <ol data-reveal-stagger className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-4 desktop:gap-6">
