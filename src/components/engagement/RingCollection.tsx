@@ -12,13 +12,13 @@ const designs: RingDesign[] = [
   { name: "Classic solitaire", slug: "classic-solitaire", text: "A simple setting. An unmistakable spark.", image: "/images/engagement/classic-solitaire.jpg" },
 ];
 
-/* The Figma grid repeats the four designs across four rows. */
-const rows = 4;
+/* The Figma grid repeats the four designs across three rows. */
+const rows = 3;
 
 /** Figma "Engagement Rings" › Engagement ring collection (2026:18370). */
 export default function RingCollection() {
   return (
-    <section id="ring-styles" className="scroll-mt-[110px] bg-surface">
+    <section id="ring-styles" className="scroll-mt-[110px] bg-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-12 px-5 py-12 md:py-16 lg:py-[72px] laptop:px-10 desktop:px-20">
         <div data-reveal-stagger className="flex flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Find your starting style.</h2>
@@ -28,28 +28,29 @@ export default function RingCollection() {
         </div>
 
         {Array.from({ length: rows }, (_, row) => (
-          <ul key={row} data-reveal-stagger className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+          <ul key={row} data-reveal-stagger className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {designs.map((d) => (
               <li key={d.slug}>
-                <Link href={`/wedding/engagement-rings/${d.slug}`} className="group flex flex-col gap-3 sm:gap-4">
-                  <span className="flex h-[140px] items-center sm:h-[205px] justify-center overflow-hidden rounded-[8px] bg-white px-2">
-                    <span className="relative h-[110px] w-full sm:h-[160px]">
-                      <Image
-                        src={d.image}
-                        alt={`${d.name} engagement ring`}
-                        fill
-                        sizes="(min-width: 1024px) 286px, 45vw"
-                        className="object-contain transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </span>
+                <Link
+                  href={`/wedding/engagement-rings/${d.slug}`}
+                  className="group flex h-full flex-col gap-3 rounded-[16px] bg-surface p-2.5 sm:p-3 lg:h-[313px]"
+                >
+                  <span className="relative h-[140px] w-full shrink-0 overflow-hidden rounded-[12px] bg-white sm:h-[194px] lg:h-auto lg:flex-1">
+                    <Image
+                      src={d.image}
+                      alt={`${d.name} engagement ring`}
+                      fill
+                      sizes="(min-width: 1024px) 278px, 45vw"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
                   </span>
-                  <span className="flex flex-col gap-2">
-                    <span className="font-serif text-[20px] leading-[1.2] font-bold sm:text-[26px]">{d.name}</span>
-                    <span className="text-[13px] leading-[1.5] text-black/60 sm:text-[14px]">{d.text}</span>
-                    <span className="flex items-center gap-1.5 text-[13px] leading-[normal] font-bold whitespace-nowrap sm:gap-[10px] sm:text-[16px]">
-                      Explore this design
-                      <Icon {...icons.arrowRightBold} className="transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
+                  <span className="flex flex-col gap-[5px] text-[13px] leading-[1.5] sm:text-[14px]">
+                    <span>{d.name}</span>
+                    <span className="text-black/60">{d.text}</span>
+                  </span>
+                  <span className="mt-auto flex items-center justify-between text-[13px] leading-[normal] font-bold sm:text-[14px]">
+                    View Details
+                    <Icon {...icons.arrowRightBold} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </Link>
               </li>
@@ -57,13 +58,9 @@ export default function RingCollection() {
           </ul>
         ))}
 
-        <p data-reveal className="text-center text-[13px] leading-[1.45]">
-          A selection of design inspiration. Availability and customization: ask in store.
-        </p>
-
         <div
           data-reveal
-          className="flex flex-col items-start gap-5 rounded-[6px] bg-white px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-7"
+          className="flex flex-col items-start gap-5 rounded-[6px] bg-[#f4f4f4] px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-7"
         >
           <div className="flex max-w-[850px] flex-col gap-[6px]">
             <p className="font-serif text-[26px] leading-[1.2] font-bold md:text-[30px]">Not sure where to begin?</p>
