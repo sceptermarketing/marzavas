@@ -6,5 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl, priority: 1, changeFrequency: "monthly" },
     { url: `${siteUrl}/custom-jewelry`, priority: 0.8, changeFrequency: "monthly" },
+    { url: `${siteUrl}/testimonials`, priority: 0.6, changeFrequency: "monthly" },
   ];
 }

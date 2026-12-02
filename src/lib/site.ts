@@ -156,7 +156,7 @@ export const mainNav: NavItem[] = [
           title: "Get to Know Us",
           links: [
             { label: "About Us", href: "/our-story" },
-            { label: "Testimonials", href: "/#testimonials" },
+            { label: "Testimonials", href: "/testimonials" },
           ],
         },
       ],

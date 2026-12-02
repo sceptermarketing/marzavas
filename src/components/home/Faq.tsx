@@ -10,8 +10,13 @@ type FaqProps = {
   intro?: string;
   /** Adds FAQPage structured data (use once per page). */
   schema?: boolean;
-  /** Drop the desktop top padding when the section above already ends with its own. */
-  flushTop?: boolean;
+  /**
+   * Top padding: "after-white" (default) when a white section is above, so the two don't double up;
+   * "flush" drops it on desktop too; "full" is the standard section padding (after a grey section).
+   */
+  spacing?: "after-white" | "flush" | "full";
+  /** Last section before the footer, which brings its own top padding. */
+  last?: boolean;
 };
 
 export default function Faq({
@@ -19,14 +24,15 @@ export default function Faq({
   title = "Frequently Asked Questions",
   intro = "Answers to the questions our clients ask most often, from custom design to care and repair.",
   schema = true,
-  flushTop = false,
+  spacing = "after-white",
+  last = false,
 }: FaqProps) {
   const [open, setOpen] = useState(0);
   const faqs = items;
 
   return (
     <section className="bg-white">
-      <div className={`mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pt-0 pb-12 md:pb-16 ${flushTop ? "lg:pt-0" : "lg:pt-10"} lg:pb-20 laptop:px-10 desktop:px-20`}>
+      <div className={`mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 ${{ "after-white": "pt-0 lg:pt-10", flush: "pt-0 lg:pt-0", full: "pt-12 md:pt-16 lg:pt-20" }[spacing]} ${last ? "pb-0" : "pb-12 md:pb-16 lg:pb-20"} laptop:px-10 desktop:px-20`}>
         <div data-reveal-stagger className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">{title}</h2>
           {intro && <p className="text-[16px] leading-[1.5]">{intro}</p>}

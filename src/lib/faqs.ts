@@ -74,3 +74,27 @@ export const customJewelryFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Custom designed jewelry is exciting as well as affordable. Share your budget during the consultation and we will design around it.",
   },
 ];
+
+/** Testimonials page FAQs (Figma "Testimonials" 2040:7703). */
+export const testimonialsFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "Why do customers recommend Marzavas & Son Jewelers?",
+    a: "We create and inventory a variety of jewelry. Contact us to learn more about our available collections.",
+  },
+  {
+    q: "Do customers share their custom jewelry experiences?",
+    a: "Yes. Customers often share how their custom pieces came together, and you can read their experiences in our Google reviews.",
+  },
+  {
+    q: "What do customers say about your jewelry craftsmanship?",
+    a: "Customers often mention our handmade, one-of-a-kind pieces and the care we put into every detail.",
+  },
+  {
+    q: "How can I read more customer reviews?",
+    a: "Visit our Google Business listing to read all of our customer reviews.",
+  },
+  {
+    q: "How can I share my experience?",
+    a: "We would love to hear from you. Leave a review on our Google listing or tell us next time you visit the store.",
+  },
+];

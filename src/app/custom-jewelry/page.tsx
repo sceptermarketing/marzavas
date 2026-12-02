@@ -24,7 +24,7 @@ export default function CustomJewelryPage() {
         intro="Explore custom designs, discover your style, and create jewelry that’s uniquely yours."
       />
       <CraftStory />
-      <Faq items={customJewelryFaqs} flushTop />
+      <Faq items={customJewelryFaqs} spacing="flush" />
       <Testimonials />
     </main>
   );

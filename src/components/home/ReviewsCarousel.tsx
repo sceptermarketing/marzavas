@@ -18,16 +18,18 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
+export default function ReviewsCarousel({ data, variant = "home" }: { data: ReviewsData; variant?: "home" | "page" }) {
+  // "page" (Testimonials page, Figma 2040:7750): white section, grey cards, no eyebrow.
+  const page = variant === "page";
   const { reviews } = data;
   const carousel = useLoopCarousel(reviews.length);
 
   return (
-    <section id="testimonials" className="scroll-mt-[110px] bg-neutral-100">
+    <section id="testimonials" className={`scroll-mt-[110px] ${page ? "bg-white" : "bg-neutral-100"}`}>
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div data-reveal className="flex w-full flex-col gap-3 md:flex-row md:items-end">
           <div className="flex flex-1 flex-col gap-3">
-            <p className="text-[16px] leading-[1.5]">Testimonials</p>
+            {!page && <p className="text-[16px] leading-[1.5]">Testimonials</p>}
             <h2 className="heading-xl">What Our Customers Says</h2>
             <p className="text-[16px] leading-[1.5]">
               Hear from our customers about the quality, craftsmanship, and personal service that make every piece
@@ -68,7 +70,7 @@ export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
           gapClassName="gap-6"
           itemClassName="w-[280px] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)]"
           render={(r) => (
-            <article className="flex h-full min-h-[280px] flex-col gap-8 rounded-[12px] bg-white p-6">
+            <article className={`flex h-full min-h-[280px] flex-col gap-8 rounded-[12px] p-6 ${page ? "bg-surface" : "bg-white"}`}>
               <div className="flex w-full items-start gap-4">
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   {r.url ? (
