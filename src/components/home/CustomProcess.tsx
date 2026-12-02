@@ -33,7 +33,7 @@ export default function CustomProcess() {
   return (
     <section>
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch gap-8 px-5 py-12 md:py-16 lg:py-12 laptop:px-10 desktop:px-20 lg:flex-row lg:gap-0">
-        <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-10 md:px-12 md:py-12 lg:px-10 lg:py-10 desktop:h-[596px] desktop:px-[72px] desktop:py-20">
+        <div className="flex flex-1 flex-col items-center justify-center rounded-[12px] bg-surface px-6 py-10 md:px-12 md:py-12 lg:px-10 lg:py-10 desktop:h-[540px] desktop:px-[72px] desktop:py-20">
           <p className="shrink-0 text-[12px] leading-[normal] font-bold tracking-[2.88px] whitespace-nowrap text-black/60">
             HOW CUSTOM DESIGN WORKS
           </p>
@@ -42,7 +42,7 @@ export default function CustomProcess() {
             {steps.map((s, i) => (
               <li
                 key={s.title}
-                className={`flex items-start gap-6 py-5 last:pb-0 desktop:gap-8 desktop:py-7 desktop:last:pb-7 ${i > 0 ? "border-t border-black/[0.12]" : ""}`}
+                className={`flex items-start gap-6 py-5 last:pb-0 desktop:gap-8 desktop:py-7 ${i > 0 ? "border-t border-black/[0.12]" : ""}`}
               >
                 <img src={s.num} alt={`0${i + 1}`} style={{ width: s.w, height: s.h }} className="shrink-0" />
                 <div className="flex flex-1 flex-col gap-2">
@@ -54,7 +54,7 @@ export default function CustomProcess() {
           </ol>
         </div>
 
-        <div className="flex items-center desktop:h-[596px] lg:w-[46.64%] lg:shrink-0 lg:py-10 lg:pr-0 lg:pl-12 desktop:p-20">
+        <div className="flex items-center desktop:h-[540px] lg:w-[46.64%] lg:shrink-0 lg:py-10 lg:pr-0 lg:pl-12 desktop:p-20">
           <div className="flex w-full flex-col items-start gap-4 desktop:w-[381px]">
             <h2 className="heading-xl">
               Your Vision.
