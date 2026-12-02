@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
-import { engagementRings, ringHref } from "@/lib/engagement-rings";
+import { collections, ringHref } from "@/lib/ring-collections";
 
 // Add pages here as they are built.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/contact`, priority: 0.7, changeFrequency: "yearly" },
     { url: `${siteUrl}/our-story`, priority: 0.6, changeFrequency: "yearly" },
     { url: `${siteUrl}/wedding/engagement-rings`, priority: 0.8, changeFrequency: "monthly" },
-    ...engagementRings.map((r) => ({ url: `${siteUrl}${ringHref(r.slug)}`, priority: 0.6, changeFrequency: "monthly" as const })),
+    { url: `${siteUrl}/jewelry/anniversary`, priority: 0.7, changeFrequency: "monthly" },
+    ...Object.values(collections).flatMap((c) =>
+      c.rings.map((r) => ({ url: `${siteUrl}${ringHref(c, r.slug)}`, priority: 0.6, changeFrequency: "monthly" as const })),
+    ),
   ];
 }

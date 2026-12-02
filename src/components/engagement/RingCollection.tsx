@@ -2,21 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "../Button";
 import Icon, { icons } from "../Icon";
-import { engagementRings as designs, ringHref } from "@/lib/engagement-rings";
+import { ringHref, type RingCollection as Collection } from "@/lib/ring-collections";
 
 /* The Figma grid repeats the four designs across three rows. */
 const rows = 3;
 
-/** Figma "Engagement Rings" › Engagement ring collection (2026:18370). */
-export default function RingCollection() {
+/** Figma "Engagement Rings" › Engagement ring collection (2026:18370), reused for other ring collections. */
+export default function RingCollection({ collection }: { collection: Collection }) {
+  const designs = collection.rings;
   return (
     <section id="ring-styles" className="scroll-mt-[110px] bg-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-12 px-5 py-12 md:py-16 lg:py-[72px] laptop:px-10 desktop:px-20">
         <div data-reveal-stagger className="flex flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Find your starting style.</h2>
-          <p className="text-[16px] leading-[1.5]">
-            A selection of design inspiration. Customize the stone, setting, and metal in a personal consultation.
-          </p>
+          <p className="text-[16px] leading-[1.5]">{collection.intro}</p>
         </div>
 
         {Array.from({ length: rows }, (_, row) => (
@@ -24,13 +23,13 @@ export default function RingCollection() {
             {designs.map((d) => (
               <li key={d.slug}>
                 <Link
-                  href={ringHref(d.slug)}
+                  href={ringHref(collection, d.slug)}
                   className="group flex h-full flex-col gap-3 rounded-[16px] bg-surface p-2.5 sm:p-3 lg:h-[313px]"
                 >
                   <span className="relative h-[140px] w-full shrink-0 overflow-hidden rounded-[12px] bg-white sm:h-[194px] lg:h-auto lg:flex-1">
                     <Image
                       src={d.card}
-                      alt={`${d.name} engagement ring`}
+                      alt={`${d.name} ${collection.noun}`}
                       fill
                       sizes="(min-width: 1024px) 278px, 45vw"
                       className="object-contain transition-transform duration-500 group-hover:scale-105"

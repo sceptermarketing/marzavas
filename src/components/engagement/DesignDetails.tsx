@@ -1,8 +1,8 @@
 import Button from "../Button";
-import type { EngagementRing } from "@/lib/engagement-rings";
+import type { Ring, RingCollection } from "@/lib/ring-collections";
 
 /** Figma "Classic solitaire — Product detail" › Design details (2026:18806). */
-export default function DesignDetails({ ring }: { ring: EngagementRing }) {
+export default function DesignDetails({ ring, collection }: { ring: Ring; collection: RingCollection }) {
   const rows = [
     ["Style", ring.style],
     ["Center stone", "Selected with you"],
@@ -14,9 +14,9 @@ export default function DesignDetails({ ring }: { ring: EngagementRing }) {
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-5 py-12 md:py-16 lg:flex-row lg:items-center lg:gap-12 lg:py-16 laptop:px-10 desktop:px-20">
         <div data-reveal-stagger className="flex flex-col items-start gap-[18px] lg:w-[46.25%] lg:shrink-0">
           <h2 className="heading-xl">
-            A timeless beginning.
+            {collection.headline[0]}
             <br />
-            A ring made personal.
+            {collection.headline[1]}
           </h2>
           <p className="max-w-[560px] text-[16px] leading-[1.5]">{ring.details[0]}</p>
           <p className="max-w-[560px] text-[16px] leading-[1.5]">{ring.details[1]}</p>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Icon, { icons } from "../Icon";
 import { site } from "@/lib/site";
-import type { EngagementRing } from "@/lib/engagement-rings";
+import type { Ring, RingCollection } from "@/lib/ring-collections";
 
 const metals = [
   { name: "White gold", swatch: "/images/icons/metal-white-gold.svg" },
@@ -19,7 +19,7 @@ const sizes = Array.from({ length: 21 }, (_, i) => String(3 + i / 2));
 const DownArrow = () => <Icon {...icons.arrowRightBold} className="rotate-90" />;
 
 /** Figma "Classic solitaire — Product detail" › Product overview (2026:18760). */
-export default function ProductOverview({ ring }: { ring: EngagementRing }) {
+export default function ProductOverview({ ring, collection }: { ring: Ring; collection: RingCollection }) {
   const [metal, setMetal] = useState(metals[0].name);
   const [size, setSize] = useState("");
 
@@ -30,11 +30,11 @@ export default function ProductOverview({ ring }: { ring: EngagementRing }) {
         <div data-reveal="left" className="flex flex-col gap-4 lg:w-[55%] lg:shrink-0">
           <div className="flex aspect-[704/584] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white lg:aspect-auto lg:h-[584px]">
             <div className="relative aspect-[664/374] w-[94.3%]">
-              <Image src={ring.photo} alt={`${ring.name} engagement ring`} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
+              <Image src={ring.photo} alt={`${ring.name} ${collection.noun}`} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
             </div>
           </div>
           <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  Design inspiration`}</p>
-          <p className="font-serif text-[24px] leading-[1.2] font-bold md:text-[28px]">Every love story is different. Your ring should be, too.</p>
+          <p className="font-serif text-[24px] leading-[1.2] font-bold md:text-[28px]">{collection.story}</p>
           <p className="max-w-[650px] text-[14px] leading-[1.5]">
             Shown as design inspiration. Final stone, metal, and setting details are selected with our team.
           </p>

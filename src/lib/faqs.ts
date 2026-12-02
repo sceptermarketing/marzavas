@@ -154,3 +154,35 @@ export const engagementFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a starting style you love, then book a consultation. We will help you refine the stone, setting, and metal from there.",
   },
 ];
+
+/** Anniversary page FAQs (same layout as Engagement Rings). */
+export const anniversaryFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What styles of anniversary rings do you offer?",
+    a: "From three-stone and birthstone rings to colored gemstones and two-tone bands, we offer anniversary styles that celebrate the years you have shared.",
+  },
+  {
+    q: "Can I customize an anniversary ring?",
+    a: "Yes. Start with any design, then choose the stones, setting, and metal with our team in a personal consultation.",
+  },
+  {
+    q: "Can you add birthstones or a family stone to my ring?",
+    a: "Yes. We can set birthstones for each of you or your whole family, and we can work with stones you already own.",
+  },
+  {
+    q: "What metals are available for anniversary rings?",
+    a: "We work with white, yellow, and rose gold as well as platinum. Ask our team which metals suit the design you love.",
+  },
+  {
+    q: "Can you redesign my engagement ring for our anniversary?",
+    a: "Yes. We can update a setting, add stones, or create a matching band so your ring grows with your story.",
+  },
+  {
+    q: "How long does a custom anniversary ring take?",
+    a: "Timing depends on the design and stones. Tell us your anniversary date during your consultation and we will plan around it.",
+  },
+  {
+    q: "How do I get started choosing an anniversary ring?",
+    a: "Pick a starting style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
+  },
+];

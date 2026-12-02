@@ -4,6 +4,7 @@ import RingCollection from "@/components/engagement/RingCollection";
 import Faq from "@/components/home/Faq";
 import Testimonials from "@/components/home/Testimonials";
 import { engagementFaqs } from "@/lib/faqs";
+import { collections } from "@/lib/ring-collections";
 
 export const metadata: Metadata = {
   title: "Engagement Rings",
@@ -32,7 +33,7 @@ export default function EngagementRingsPage() {
         alt="Hand wearing an oval diamond engagement ring"
         imageClass="object-[60%_46%] md:object-[center_46%]"
       />
-      <RingCollection />
+      <RingCollection collection={collections.engagement} />
       <Faq items={engagementFaqs} spacing="full" />
       <Testimonials />
     </main>
