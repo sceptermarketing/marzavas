@@ -50,7 +50,7 @@ export default function Collections() {
     <section className="overflow-hidden">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-5 py-12 md:py-16 lg:pb-20 laptop:px-10 desktop:px-20">
         <div className="flex items-center justify-between gap-6">
-          <div className="flex flex-col gap-3">
+          <div data-reveal-stagger className="flex flex-col gap-3">
             <h2 className="heading-xl text-balance">Explore Jewelry by Collection</h2>
             <p className="text-[16px] leading-[1.5]">
               Discover timeless jewelry collections crafted to celebrate every style by collection.
@@ -60,6 +60,7 @@ export default function Collections() {
             <ArrowControls onPrev={carousel.prev} onNext={carousel.next} />
           </div>
         </div>
+        <div data-reveal>
         <LoopTrack
           carousel={carousel}
           items={collections}
@@ -90,6 +91,7 @@ export default function Collections() {
             </Link>
           )}
         />
+        </div>
       </div>
     </section>
   );

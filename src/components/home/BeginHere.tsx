@@ -12,7 +12,7 @@ export default function BeginHere() {
   return (
     <section className="bg-surface">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20 lg:flex-row">
-        <div className="flex w-full flex-col items-start gap-4 lg:w-[41.25%] lg:shrink-0">
+        <div data-reveal-stagger className="flex w-full flex-col items-start gap-4 lg:w-[41.25%] lg:shrink-0">
           <h2 className="heading-xl">Not Sure Where to Begin?</h2>
           <p className="text-[16px] leading-[1.5]">
             Tell us what you’re looking for, and we’ll help point you in the right direction.
@@ -21,7 +21,7 @@ export default function BeginHere() {
             Help Me Find My Piece
           </Button>
         </div>
-        <div className="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+        <div data-reveal-stagger className="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
           {options.map((o) => (
             <Link
               key={o.title}

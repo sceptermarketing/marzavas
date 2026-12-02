@@ -46,7 +46,7 @@ export default function Bridal() {
     <section>
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-stretch pt-0 pb-12 md:pb-16 lg:pt-10 lg:pb-20 lg:flex-row lg:pr-5 laptop:pr-10 desktop:pr-20">
         <div className="flex min-w-0 flex-col justify-center gap-12 px-5 pt-0 pb-8 lg:py-12 laptop:px-10 lg:flex-1 desktop:px-20">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div data-reveal className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex flex-1 flex-col gap-3">
               <h2 className="heading-xl">Bridal, Your Way</h2>
               <p className="text-[16px] leading-[1.5]">Discover designs made for the beginning of forever</p>
@@ -64,6 +64,7 @@ export default function Bridal() {
             </div>
           </div>
 
+          <div data-reveal>
           <LoopTrack
             carousel={carousel}
             items={products}
@@ -90,6 +91,7 @@ export default function Bridal() {
               </Link>
             )}
           />
+          </div>
 
           <div aria-hidden className="relative h-[3.561px] w-full overflow-hidden rounded-[24px] bg-neutral-100">
             <span
@@ -99,7 +101,7 @@ export default function Bridal() {
           </div>
         </div>
 
-        <div className="relative mx-5 h-[420px] overflow-hidden rounded-[12px] lg:mx-0 lg:h-[440px] lg:w-[38.16%] lg:shrink-0 lg:self-center desktop:h-auto desktop:self-stretch">
+        <div data-reveal="right" className="relative mx-5 h-[420px] overflow-hidden rounded-[12px] lg:mx-0 lg:h-[440px] lg:w-[38.16%] lg:shrink-0 lg:self-center desktop:h-auto desktop:self-stretch">
           <Image
             src="/images/bridal-photo.jpg"
             alt="Bride and groom under a veil"

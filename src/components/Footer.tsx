@@ -60,7 +60,7 @@ export default function Footer() {
     <footer className="bg-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 pt-12 pb-8 md:pt-16 laptop:px-10 desktop:px-[120px] lg:pt-20">
         {/* CTA banner */}
-        <div className="relative flex min-h-[401px] flex-col items-center justify-center gap-6 text-center md:items-start md:text-left overflow-hidden rounded-[24px] p-8 md:p-20">
+        <div data-reveal="zoom" className="relative flex min-h-[401px] flex-col items-center justify-center gap-6 text-center md:items-start md:text-left overflow-hidden rounded-[24px] p-8 md:p-20">
           <Image
             src="/images/cta-banner.png"
             alt=""
@@ -90,7 +90,7 @@ export default function Footer() {
         </div>
 
         {/* Visit us */}
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end">
+        <div data-reveal className="flex flex-col gap-8 lg:flex-row lg:items-end">
           <div className="flex flex-1 flex-col gap-8">
             <div className="flex flex-col gap-4">
               <Image

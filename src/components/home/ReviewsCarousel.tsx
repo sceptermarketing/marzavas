@@ -25,7 +25,7 @@ export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
   return (
     <section className="bg-neutral-100">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-start gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
-        <div className="flex w-full flex-col gap-3 md:flex-row md:items-end">
+        <div data-reveal className="flex w-full flex-col gap-3 md:flex-row md:items-end">
           <div className="flex flex-1 flex-col gap-3">
             <p className="text-[16px] leading-[1.5]">Testimonials</p>
             <h2 className="heading-xl">What Our Customers Says</h2>
@@ -59,6 +59,7 @@ export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
           </div>
         </div>
 
+        <div data-reveal className="w-full">
         <LoopTrack
           carousel={carousel}
           items={reviews}
@@ -92,6 +93,7 @@ export default function ReviewsCarousel({ data }: { data: ReviewsData }) {
             </article>
           )}
         />
+        </div>
       </div>
     </section>
   );

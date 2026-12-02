@@ -72,7 +72,7 @@ export default function Hero() {
         <div
           key={i}
           aria-hidden={i !== active}
-          className={`absolute inset-0 transition-opacity duration-700 ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
         >
           <Image
             src={s.image}
@@ -81,7 +81,7 @@ export default function Hero() {
             priority={i === 1}
             sizes="100vw"
             draggable={false}
-            className="object-cover object-[65%_center] md:object-center"
+            className={`object-cover object-[65%_center] md:object-center ${i === active ? "motion-safe:animate-[hero-zoom_7s_ease-out_both]" : ""}`}
           />
         </div>
       ))}
@@ -97,6 +97,7 @@ export default function Hero() {
             aria-label={`${i + 1} of ${count}`}
             aria-hidden={i !== active}
             inert={i !== active ? true : undefined}
+            data-reveal-stagger
             className={`absolute inset-0 flex flex-col items-start justify-center gap-4 px-5 py-20 transition-all duration-700 ease-out laptop:px-10 desktop:px-20 ${
               i === active ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
             }`}

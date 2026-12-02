@@ -12,6 +12,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
 
   // Close menus on navigation.
@@ -19,6 +20,14 @@ export default function Header() {
     setMenu(null);
     setMobileOpen(false);
   }, [pathname]);
+
+  // Shadow under the sticky header once the page has scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -44,14 +53,18 @@ export default function Header() {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="relative z-30" onMouseLeave={closeSoon}>
+    <header className="sticky top-0 z-40" onMouseLeave={closeSoon}>
       {/* Announcement bar */}
       <div className="flex items-center justify-center bg-black px-[10px] py-2">
         <p className="text-[13px] leading-[normal] font-bold text-white">{site.tagline}</p>
       </div>
 
       {/* Main nav */}
-      <div className="relative bg-white pt-3 pb-4">
+      <div
+        className={`relative bg-white pt-3 pb-4 transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_6px_20px_rgba(0,0,0,0.08)]" : ""
+        }`}
+      >
         <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between px-5 laptop:px-10 desktop:px-[56px]">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
             <Image src="/images/logo.png" alt={site.name} width={248} height={41} priority className="h-[30px] w-auto md:h-[36px]" />

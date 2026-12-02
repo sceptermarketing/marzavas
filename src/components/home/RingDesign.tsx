@@ -17,16 +17,16 @@ export default function RingDesign() {
   const [panelStyle, setPanelStyle] = useState<string | null>(null);
 
   return (
-    <section id="design-your-ring" className="scroll-mt-4 bg-surface">
+    <section id="design-your-ring" className="scroll-mt-[110px] bg-surface">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
-        <div className="flex w-full flex-col items-center gap-4 text-center">
+        <div data-reveal-stagger className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Personalized Ring Design</h2>
           <p className="text-[16px] leading-[1.5]">
             Start with a style you love, then make it yours. Every ring below can be customized with the stone, metal, and details you choose.
           </p>
         </div>
 
-        <ol className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-4 desktop:gap-6">
+        <ol data-reveal-stagger className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-4 desktop:gap-6">
           {steps.map((s, i) => (
             <li key={s.label} className="flex items-center gap-4 desktop:gap-6">
               <span className="flex items-center gap-3">
@@ -38,7 +38,7 @@ export default function RingDesign() {
           ))}
         </ol>
 
-        <div className="grid w-full grid-cols-2 gap-4 lg:grid-cols-4">
+        <div data-reveal-stagger="zoom" className="grid w-full grid-cols-2 gap-4 lg:grid-cols-4">
           {ringStyles.map((r) => (
             <button
               key={r.slug}
@@ -65,6 +65,7 @@ export default function RingDesign() {
         </div>
 
         <button
+          data-reveal
           type="button"
           onClick={() => setPanelStyle("")}
           className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[12px] bg-black px-6 py-4 text-[16px] leading-[normal] font-bold whitespace-nowrap text-white transition-colors hover:bg-neutral-800"

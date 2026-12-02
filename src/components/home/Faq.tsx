@@ -24,11 +24,11 @@ export default function Faq({
   return (
     <section className="bg-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 pt-0 pb-12 md:pb-16 lg:pt-10 lg:pb-20 laptop:px-10 desktop:px-20">
-        <div className="flex w-full flex-col items-center gap-4 text-center">
+        <div data-reveal-stagger className="flex w-full flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">{title}</h2>
           {intro && <p className="text-[16px] leading-[1.5]">{intro}</p>}
         </div>
-        <div className="flex w-full max-w-[890px] flex-col gap-4">
+        <div data-reveal-stagger className="flex w-full max-w-[890px] flex-col gap-4">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (

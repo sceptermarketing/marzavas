@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Gilda_Display } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/page/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { indexable, siteUrl, storeSchema } from "@/lib/seo";
@@ -40,7 +41,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Arm scroll reveals before first paint so nothing flashes; skipped for reduced motion. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-ready')",
+          }}
+        />
+      </head>
       <body
         className={`${cormorant.variable} ${gilda.variable} antialiased`}
       >
@@ -53,6 +63,7 @@ export default function RootLayout({
         <Header />
         <div id="main">{children}</div>
         <Footer />
+        <ScrollReveal />
         <JsonLd data={storeSchema} />
         <Analytics />
         <SpeedInsights />

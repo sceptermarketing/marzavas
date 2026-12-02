@@ -74,6 +74,36 @@ body {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
+/* Scroll-in reveals (see ScrollReveal.tsx). */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.reveal-ready [data-reveal="zoom"] {
+  transform: scale(0.94);
+}
+@media (min-width: 1024px) {
+  html.reveal-ready [data-reveal="left"] {
+    transform: translate3d(-56px, 0, 0);
+  }
+  html.reveal-ready [data-reveal="right"] {
+    transform: translate3d(56px, 0, 0);
+  }
+}
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

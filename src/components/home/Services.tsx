@@ -43,12 +43,14 @@ export default function Services() {
   return (
     <section className="bg-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
-        <h2 className="heading-xl w-full">More Than Jewelry</h2>
+        <h2 data-reveal className="heading-xl w-full">More Than Jewelry</h2>
         <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:flex lg:gap-8">
           {services.map((s, i) => (
             <div key={s.title} className="contents">
               {/* Figma: zero-width divider centred in the 16+16px gap, so cards keep their full 296px */}
               <div
+                data-reveal
+                style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
                 className={`relative flex flex-1 flex-col items-start gap-3 px-3 ${
                   i > 0 ? "lg:before:absolute lg:before:top-0 lg:before:-left-4 lg:before:h-full lg:before:w-px lg:before:bg-[#e0e0e0]" : ""
                 }`}
@@ -63,10 +65,12 @@ export default function Services() {
             </div>
           ))}
         </div>
-        <Button href="/contact">
+        <div data-reveal>
+          <Button href="/contact">
           <Icon {...icons.call} />
           Contact Us
-        </Button>
+          </Button>
+        </div>
       </div>
     </section>
   );
