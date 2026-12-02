@@ -12,15 +12,28 @@ type ImageStoryProps = {
   secondary?: { label: string; href: string };
   /** Section background: white, or the light grey surface. */
   tone?: "white" | "surface";
+  /** Photo on the right on desktop (it stays on top on phones). */
+  imageRight?: boolean;
+  id?: string;
 };
 
 /** Figma "Related content" block: 580×565 photo beside a heading, copy and buttons. */
-export default function ImageStory({ image, alt, title, paragraphs, primary, secondary, tone = "white" }: ImageStoryProps) {
+export default function ImageStory({
+  image,
+  alt,
+  title,
+  paragraphs,
+  primary,
+  secondary,
+  tone = "white",
+  imageRight = false,
+  id,
+}: ImageStoryProps) {
   return (
-    <section className={tone === "surface" ? "bg-surface" : "bg-white"}>
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:flex-row lg:py-20 laptop:px-10 desktop:px-20">
+    <section id={id} className={`scroll-mt-[110px] ${tone === "surface" ? "bg-surface" : "bg-white"}`}>
+      <div className={`mx-auto flex w-full max-w-[1920px] flex-col items-center gap-12 px-5 py-12 md:py-16 lg:py-20 ${imageRight ? "lg:flex-row-reverse" : "lg:flex-row"} laptop:px-10 desktop:px-20`}>
         <div
-          data-reveal="left"
+          data-reveal={imageRight ? "right" : "left"}
           className="relative h-[360px] w-full shrink-0 overflow-hidden rounded-[12px] md:h-[480px] lg:h-[565px] lg:w-[45.3%]"
         >
           <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />

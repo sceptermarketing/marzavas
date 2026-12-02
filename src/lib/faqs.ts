@@ -98,3 +98,27 @@ export const testimonialsFaqs: Pick<Faq, "q" | "a">[] = [
     a: "We would love to hear from you. Leave a review on our Google listing or tell us next time you visit the store.",
   },
 ];
+
+/** Our History page FAQs (Figma "Our History" 2040:7465); answers drawn from the page's own story. */
+export const historyFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "When was Marzavas & Son Jewelers established?",
+    a: "In 1957, when James Marzavas began serving Lorain County as a master watchmaker and fine jewelry trade shop.",
+  },
+  {
+    q: "Who founded Marzavas & Son Jewelers?",
+    a: "James Marzavas, a master watchmaker who soon began working directly with the public through his small retail store.",
+  },
+  {
+    q: "When did John James join the family business?",
+    a: "In 1992, after graduating from the Gemological Institute of America and completing apprenticeships at advanced jewelry designing studios.",
+  },
+  {
+    q: "How many major expansions has the business completed?",
+    a: "Father and son have completed three major expansions to the family business together.",
+  },
+  {
+    q: "What values define the Marzavas family business?",
+    a: "Hand-crafted jewelry, only the highest quality diamonds, and personal service in a comfortable, family atmosphere, built on integrity and a passion for fine jewelry.",
+  },
+];
