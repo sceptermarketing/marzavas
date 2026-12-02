@@ -38,25 +38,36 @@ export default function Faq({
                   aria-expanded={isOpen}
                   aria-controls={`faq-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full cursor-pointer items-center justify-center gap-[10px] p-6 text-left"
+                  className="flex w-full cursor-pointer items-start justify-center gap-[10px] p-6 text-left"
                 >
-                  <span className="flex flex-1 flex-col gap-[10px] leading-[1.5]">
-                    <span className="text-[18px] md:text-[20px]">{f.q}</span>
-                    {isOpen && (
-                      <span id={`faq-${i}`} className="text-[16px]">
-                        {f.a}
+                  <span className="flex flex-1 flex-col leading-[1.5]">
+                    {/* Question row is as tall as the 48px button, so the button stays put while the answer animates */}
+                    <span className="flex min-h-12 items-center text-[18px] md:text-[20px]">{f.q}</span>
+                    {/* Answer stays in the page; its row animates 0fr → 1fr for a smooth open/close */}
+                    <span
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <span id={`faq-${i}`} aria-hidden={!isOpen} className="overflow-hidden">
+                        <span className="block pt-[10px] text-[16px]">{f.a}</span>
                       </span>
-                    )}
+                    </span>
                   </span>
-                  {isOpen ? (
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-[60px] bg-charcoal shadow-[inset_4px_0_4px_rgba(87,87,87,0.4),inset_-4px_0_4px_rgba(87,87,87,0.4),inset_0_4px_4px_rgba(87,87,87,0.4),inset_0_-4px_4px_rgba(87,87,87,0.4)]">
+                  <span
+                    className={`relative flex size-12 shrink-0 items-center justify-center rounded-[60px] transition-[background-color,box-shadow] duration-300 ${
+                      isOpen
+                        ? "bg-charcoal shadow-[inset_4px_0_4px_rgba(87,87,87,0.4),inset_-4px_0_4px_rgba(87,87,87,0.4),inset_0_4px_4px_rgba(87,87,87,0.4),inset_0_-4px_4px_rgba(87,87,87,0.4)]"
+                        : "bg-white"
+                    }`}
+                  >
+                    <span className={`absolute transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`}>
                       <Icon {...icons.chevronUpWhite} size={32} className="rotate-180" />
                     </span>
-                  ) : (
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-[60px] bg-white">
+                    <span className={`absolute transition-opacity duration-300 ${isOpen ? "opacity-0" : "opacity-100"}`}>
                       <Icon {...icons.chevronDownLg} size={32} />
                     </span>
-                  )}
+                  </span>
                 </button>
               </div>
             );
