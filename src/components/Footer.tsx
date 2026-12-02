@@ -210,7 +210,10 @@ export default function Footer() {
 
       <div className="bg-black py-2">
         <p className="text-center text-[14px] leading-[1.5] font-light whitespace-pre-wrap text-white">
-          {"© Copyright 2026   |    All Rights Reserved   |   Powered by Scepter"}
+          {"© Copyright 2026   |    All Rights Reserved   |   Powered by "}
+          <a href="https://sceptermarketing.com/" target="_blank" rel="noopener" className="underline-offset-2 hover:underline">
+            Scepter
+          </a>
         </p>
       </div>
     </footer>

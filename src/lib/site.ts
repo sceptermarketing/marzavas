@@ -20,7 +20,11 @@ export const site = {
     country: "US",
   },
   mapsUrl: "https://maps.google.com/?q=800+Broadway+Ave,+Lorain,+OH+44052",
-  reviewsUrl: "https://www.google.com/maps/search/Marzavas+%26+Son+Jewelers+Lorain+OH",
+  // The business's Google listing ("Marzavas and sons"), opened on its Reviews tab.
+  reviewsUrl:
+    "https://www.google.com/maps/place/Marzavas+and+sons/@41.4639434,-82.1738357,17z/data=!4m8!3m7!1s0x88309d02d84d887d:0xe9690bdf48320ea4!8m2!3d41.4639434!4d-82.1738357!9m1!1b1!16s%2Fg%2F11cn5mvg4m?hl=en-US",
+  /** Google listing name and pin, used to look the place up for reviews. */
+  googlePlace: { name: "Marzavas and sons", lat: 41.4639434, lng: -82.1738357 },
   hours: [
     { days: "Mon – Fri", schema: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00", label: "09:00am – 05:00pm" },
     { days: "Sat", schema: ["Saturday"], opens: "09:00", closes: "16:00", label: "09:00am – 04:00pm" },

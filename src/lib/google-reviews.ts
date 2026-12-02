@@ -4,7 +4,7 @@ import { fullAddress, site } from "./site";
 /**
  * Google reviews via the Places API (New).
  * Needs GOOGLE_PLACES_API_KEY (Places API (New) enabled). GOOGLE_PLACE_ID is optional:
- * without it the place is looked up once per refresh by name + address.
+ * without it the listing ("Marzavas and sons", 800 Broadway Ave) is looked up by name near its map pin.
  * Results are cached and refreshed daily. Google returns at most 5 reviews per place.
  */
 
@@ -63,7 +63,14 @@ async function findPlaceId(key: string): Promise<string | null> {
       "X-Goog-Api-Key": key,
       "X-Goog-FieldMask": "places.id",
     },
-    body: JSON.stringify({ textQuery: `${site.name}, ${fullAddress}` }),
+    // Locked to the listing's own name and pin so the right Google listing is used.
+    body: JSON.stringify({
+      textQuery: `${site.googlePlace.name}, ${fullAddress}`,
+      locationBias: {
+        circle: { center: { latitude: site.googlePlace.lat, longitude: site.googlePlace.lng }, radius: 150 },
+      },
+      pageSize: 1,
+    }),
     next: { revalidate: REFRESH_SECONDS },
   });
   if (!res.ok) throw new Error(`Places search ${res.status}`);
