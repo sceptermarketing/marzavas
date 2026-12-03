@@ -75,7 +75,7 @@ export default function Bridal() {
             gapClassName="gap-6"
             itemClassName="w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
             render={(p) => (
-              <Link href="/wedding/engagement-rings" draggable={false} className="group flex flex-col gap-2">
+              <Link href="/engagement-rings" draggable={false} className="group flex flex-col gap-2">
                 <span className="relative block aspect-[217/249.317] w-full overflow-hidden rounded-[8px] lg:aspect-auto lg:h-[249.317px]">
                   <Image
                     src={p.src}

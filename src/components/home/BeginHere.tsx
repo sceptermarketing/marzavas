@@ -3,7 +3,7 @@ import Link from "next/link";
 import Button from "../Button";
 
 const options = [
-  { lead: "I am Shopping For", title: "An Engagement Ring", src: "/images/begin-engagement.jpg", href: "/wedding/engagement-rings" },
+  { lead: "I am Shopping For", title: "An Engagement Ring", src: "/images/begin-engagement.jpg", href: "/engagement-rings" },
   { lead: "I am looking For", title: "Wedding Gifts", src: "/images/begin-wedding-gifts.jpg", href: "/jewelry/gifts" },
   { lead: "I Want Something", title: "Unique", src: "/images/begin-unique.jpg", href: "/custom-jewelry" },
 ];

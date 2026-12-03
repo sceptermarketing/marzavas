@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   // Catalog pages live at the top level (/rings, /necklaces); keep the old /jewelry/… links working.
   async redirects() {
     return [
+      // Engagement Rings moved from /wedding/engagement-rings; its four earlier design pages are now one catalog.
+      ...["two-tone-solitaire", "vintage-inspired-pave", "two-tone-pave", "classic-solitaire"].map((slug) => ({
+        source: `/wedding/engagement-rings/${slug}`,
+        destination: "/engagement-rings",
+        permanent: true,
+      })),
+      { source: "/wedding/engagement-rings", destination: "/engagement-rings", permanent: true },
+      { source: "/wedding/engagement-rings/:slug", destination: "/engagement-rings/:slug", permanent: true },
       { source: "/jewelry/rings", destination: "/rings", permanent: true },
       { source: "/jewelry/rings/:slug", destination: "/rings/:slug", permanent: true },
       { source: "/jewelry/necklaces", destination: "/necklaces", permanent: true },

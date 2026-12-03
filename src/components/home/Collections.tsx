@@ -23,7 +23,7 @@ const collections: Collection[] = [
   },
   {
     label: "Engagement Rings",
-    href: "/wedding/engagement-rings",
+    href: "/engagement-rings",
     src: "/images/col-engagement.jpg",
     imgClass: "!h-[152.47%] !w-[116.23%] !left-[-4.14%] !top-[-40.98%] !max-w-none",
     overlay: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.36) 84.294%)",

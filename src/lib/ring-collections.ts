@@ -23,65 +23,6 @@ export type Ring = {
   metaTitle?: string;
 };
 
-export const engagementRings: Ring[] = [
-  {
-    slug: "two-tone-solitaire",
-    name: "Two-tone solitaire",
-    text: "A delicate contrast, a distinctive detail.",
-    title: ["Two-Tone Solitaire", "Engagement Ring Collection"],
-    caption: "Two-tone solitaire",
-    details: [
-      "Two metals meet around a single center stone. This two-tone solitaire is a starting point for a ring that reflects your own love story.",
-      "Choose the stone, setting, and metal with personal guidance from our team in Lorain.",
-    ],
-    style: "Solitaire, two-tone",
-    card: "/images/engagement/two-tone-solitaire.jpg",
-    photo: "/images/engagement/two-tone-solitaire-lg.jpg",
-  },
-  {
-    slug: "vintage-inspired-pave",
-    name: "Vintage-inspired pavé",
-    text: "Intricate detail with a timeless feel.",
-    title: ["Vintage-Inspired Pavé", "Engagement Ring Collection"],
-    caption: "Vintage-inspired pavé",
-    details: [
-      "Rows of pavé and an heirloom-style band give the center stone a timeless frame. This design is a starting point for a ring that reflects your own love story.",
-      "Choose the stone, setting, and metal with personal guidance from our team in Lorain.",
-    ],
-    style: "Pavé, vintage-inspired",
-    card: "/images/engagement/vintage-pave.jpg",
-    photo: "/images/engagement/vintage-pave-lg.jpg",
-  },
-  {
-    slug: "two-tone-pave",
-    name: "Two-tone pavé",
-    text: "Two tones meet a little extra brilliance.",
-    title: ["Two-Tone Pavé", "Engagement Ring Collection"],
-    caption: "Two-tone pavé",
-    details: [
-      "Warm and bright metals meet with a band of pavé for a little extra brilliance. This design is a starting point for a ring that reflects your own love story.",
-      "Choose the stone, setting, and metal with personal guidance from our team in Lorain.",
-    ],
-    style: "Pavé, two-tone",
-    card: "/images/engagement/two-tone-pave.jpg",
-    photo: "/images/engagement/two-tone-pave-lg.jpg",
-  },
-  {
-    slug: "classic-solitaire",
-    name: "Classic solitaire",
-    text: "A simple setting. An unmistakable spark.",
-    title: ["Timeless Classic Solitaire", "Engagement Ring Collection"],
-    caption: "Classic solitaire",
-    details: [
-      "Clean lines let the center stone take the spotlight. This classic solitaire is a starting point for a ring that reflects your own love story.",
-      "Choose the stone, setting, and metal with personal guidance from our team in Lorain.",
-    ],
-    style: "Solitaire",
-    card: "/images/engagement/classic-solitaire.jpg",
-    photo: "/images/engagement/classic-solitaire-lg.jpg",
-  },
-];
-
 export const anniversaryRings: Ring[] = [
   {
     slug: "three-stone",
@@ -142,6 +83,7 @@ export const anniversaryRings: Ring[] = [
 ];
 
 import { catalogRings } from "./rings-catalog";
+import { catalogEngagement } from "./engagement-catalog";
 import { catalogNecklaces } from "./necklaces-catalog";
 import { catalogBracelets } from "./bracelets-catalog";
 import { catalogEarrings } from "./earrings-catalog";
@@ -178,13 +120,13 @@ export const ringOptions = {
 
 export const collections = {
   engagement: {
-    base: "/wedding/engagement-rings",
+    base: "/engagement-rings",
     noun: "engagement ring",
-    intro: "A selection of design inspiration. Customize the stone, setting, and metal in a personal consultation.",
+    intro: "A selection of design inspiration from our workshop. Customize the stone, setting, and metal in a personal consultation.",
     allLabel: "Explore All Ring Styles",
     story: "Every love story is different. Your ring should be, too.",
     headline: ["A timeless beginning.", "A ring made personal."],
-    rings: engagementRings,
+    rings: catalogEngagement,
   },
   anniversary: {
     base: "/jewelry/anniversary",
