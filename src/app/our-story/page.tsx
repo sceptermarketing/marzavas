@@ -1,60 +1,76 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/page/PageHero";
 import ImageStory from "@/components/page/ImageStory";
-import Faq from "@/components/home/Faq";
+import MissionVision from "@/components/about/MissionVision";
 import Testimonials from "@/components/home/Testimonials";
-import { historyFaqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "Our History",
+  title: "About Us",
   description:
-    "Since 1957, Marzavas & Son Jewelers has served Lorain County: from James Marzavas’s watchmaking trade shop to a father and son partnership in fine jewelry.",
+    "Marzavas & Son Jewelers has served Lorain since 1957: a family tradition of fine jewelry, skilled craftsmanship, and personal service.",
   alternates: { canonical: "/our-story" },
 };
 
-/** Figma "Our History" (2040:7465). Lives at /our-story, where the menu's Our Story links point. */
-export default function OurHistoryPage() {
+/** Figma "About Us" (2102:3418). Lives at /our-story, where the menu's Our Story and About Us links point. */
+export default function AboutUsPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Our History"
+        size="compact"
+        eyebrow="Our Story"
         title={
           <>
-            A Family Legacy
-            <br />
-            Since 1957
+            A Family Legacy of Fine
+            <br className="hidden md:block" /> Jewelry Since 1957
           </>
         }
-        text="Discover the story of Marzavas & Son Jewelers, built on generations of experience, honest service, and a shared passion for fine jewelry."
-        cta={{ label: "Explore Our History", href: "#established" }}
+        text="Discover a family tradition built on exceptional craftsmanship, personal service, and a lasting passion for fine jewelry."
+        cta={{ label: "Explore Our Story", href: "#legacy" }}
+        image="/images/about/hero.jpg"
+        alt="Close-up of a round diamond ring"
+        imageClass="object-[70%_center] md:object-center"
+      />
+      <ImageStory
+        id="legacy"
         image="/images/history/hero.jpg"
         alt="The original Swiss American Jewelers storefront"
-        imageClass="object-[30%_center] md:object-[center_40%]"
+        title="A Legacy That Began in 1957"
+        paragraphs={[
+          "Founded by James Marzavas in 1957, our family business began with master watchmaking and fine jewelry craftsmanship. In 1992, his son John James Marzavas joined the business, bringing advanced jewelry design training and a shared vision for the future.",
+        ]}
+        highlights={[
+          { lead: "1957 – A Family Business Begins:", text: "James Marzavas establishes his watchmaking and jewelry trade business." },
+          { lead: "1992 – The Next Generation:", text: "John James joins his father after graduating from the Gemological Institute of America." },
+          { lead: "Today – A Continuing Tradition:", text: "The Marzavas family continues its commitment to fine jewelry, quality, and personal service." },
+        ]}
+        primary={{ label: "Contact Us", href: "/contact" }}
       />
       <ImageStory
-        id="established"
+        tone="muted"
         imageRight
-        image="/images/history/established.jpg"
-        alt="Woman wearing a diamond ring and earring"
-        title="Established in 1957"
+        photoShade
+        image="/images/custom/craft.jpg"
+        alt="Jeweler setting a diamond into a ring"
+        title="Every Detail Crafted With Purpose"
         paragraphs={[
-          "James Marzavas began serving the community of Lorain County as a master watchmaker and fine jewelry trade shop. He soon began working directly with the public through his small retail store.",
-          "For more than 60 years, he has been respected throughout the area for his ability in providing generations of customers with an honest and experienced understanding of their fine jewelry needs.",
+          "Quality is at the heart of everything we do. From carefully selected diamonds and gemstones to beautifully finished designs, we value skilled workmanship and materials that stand the test of time.",
         ]}
+        highlights={[{ text: "Hand-Selected Gemstones" }, { text: "Expert Jewelry Design" }, { text: "Quality Materials & Workmanship" }]}
         primary={{ label: "Contact Us", href: "/contact" }}
       />
       <ImageStory
-        tone="surface"
-        image="/images/history/partnership.jpg"
-        alt="Gemstone ring in a Marzavas & Son ring box"
-        title="Father & Son Partnership in 1992"
+        photoShade
+        image="/images/about/loupe.jpg"
+        alt="Jeweler examining a gemstone through a loupe"
+        imageClass="object-[72%_center]"
+        title="Personal Service. Meaningful Connections."
         paragraphs={[
-          "John James Marzavas joined his father after graduating from the Gemological Institute of America along with apprenticeships at advanced jewelry designing studios. The father and son teamed together to complete three major expansions to their family’s business and have established themselves as the area’s fine jewelry specialists.",
-          "The Marzavas Family strives to provide our customers only the finest selection of hand-crafted jewelry using only the highest quality diamonds. We provide our customers with personal service in a comfortable, family atmosphere. Our customers have trusted in the integrity of our family’s passion for fine jewelry, and we invite you to experience the quality of our service yourself.",
+          "At Marzavas & Son, we believe choosing fine jewelry should feel personal. We take time to understand your style, preferences, and special moments, helping you find or create a piece worth cherishing for generations.",
         ]}
+        highlights={[{ text: "Personalized Attention" }, { text: "Honest Guidance" }, { text: "Lasting Relationships" }]}
         primary={{ label: "Contact Us", href: "/contact" }}
       />
-      <Faq items={historyFaqs} spacing="full" />
+      <MissionVision />
       <Testimonials />
     </main>
   );
