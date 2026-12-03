@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Icon, { icons } from "../Icon";
+import ZoomImage from "../gallery/ZoomImage";
+import Lightbox from "../gallery/Lightbox";
 import { site } from "@/lib/site";
 import { ringAlt, ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
 
@@ -21,6 +23,8 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
   const [metal, setMetal] = useState(metals[0].name);
   const [size, setSize] = useState("");
   const [photo, setPhoto] = useState(ring.photo);
+  const photos = ring.gallery ?? [ring.photo];
+  const [lightbox, setLightbox] = useState(false);
   const opts = collection.options ?? ringOptions;
   const sizeLabel = opts.sizeName[0].toUpperCase() + opts.sizeName.slice(1);
 
@@ -31,7 +35,13 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
         <div data-reveal="left" className="flex flex-col gap-4 lg:w-[55%] lg:shrink-0">
           <div className="flex aspect-[704/584] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white lg:aspect-auto lg:h-[584px]">
             <div className="relative aspect-[664/374] w-[94.3%]">
-              <Image src={photo} alt={ringAlt(ring, collection)} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
+              <ZoomImage
+                src={photo}
+                alt={ringAlt(ring, collection)}
+                priority
+                sizes="(min-width: 1024px) 664px, 94vw"
+                onOpen={() => setLightbox(true)}
+              />
             </div>
           </div>
           {ring.gallery && (
@@ -52,6 +62,15 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
                 </li>
               ))}
             </ul>
+          )}
+          {lightbox && (
+            <Lightbox
+              images={photos}
+              alt={ringAlt(ring, collection)}
+              index={Math.max(0, photos.indexOf(photo))}
+              onIndex={(i) => setPhoto(photos[i])}
+              onClose={() => setLightbox(false)}
+            />
           )}
           <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  Design inspiration`}</p>
           <p className="font-serif text-[24px] leading-[1.2] font-bold md:text-[28px]">{collection.story}</p>
