@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       { source: "/jewelry/necklaces/:slug", destination: "/necklaces/:slug", permanent: true },
       { source: "/jewelry/bracelets", destination: "/bracelets", permanent: true },
       { source: "/jewelry/bracelets/:slug", destination: "/bracelets/:slug", permanent: true },
+      { source: "/jewelry/earrings", destination: "/earrings", permanent: true },
+      { source: "/jewelry/earrings/:slug", destination: "/earrings/:slug", permanent: true },
     ];
   },
 };

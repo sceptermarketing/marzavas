@@ -92,7 +92,7 @@ export const mainNav: NavItem[] = [
             { label: "Rings", href: "/rings" },
             { label: "Necklaces", href: "/necklaces" },
             { label: "Bracelets", href: "/bracelets" },
-            { label: "Earrings", href: "/jewelry/earrings" },
+            { label: "Earrings", href: "/earrings" },
           ],
         },
       ],

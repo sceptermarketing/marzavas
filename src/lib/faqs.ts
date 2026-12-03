@@ -282,3 +282,35 @@ export const braceletsFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
   },
 ];
+
+/** Earrings page FAQs (same layout as Engagement Rings). */
+export const earringsFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of earrings do you design?",
+    a: "Studs, halo studs, drops, hoops, and more. The styles on this page are a selection of pieces from our workshop, and we design new earrings to order.",
+  },
+  {
+    q: "Can I have these earrings made for me?",
+    a: "Yes. Any design can be a starting point. We can recreate it as shown or adjust the stones, setting, and metal to make it yours.",
+  },
+  {
+    q: "Can you make earrings to match my ring or necklace?",
+    a: "Yes. We can design earrings that match a piece you already own, or create a set together from the start.",
+  },
+  {
+    q: "What metals can I choose from?",
+    a: "We work with white, yellow, and rose gold as well as platinum, and we can combine them in two-tone designs.",
+  },
+  {
+    q: "Which earring back should I choose?",
+    a: "Push backs are the most common, screw backs add extra security for valuable studs, and lever backs suit drops and hoops. We will help you choose.",
+  },
+  {
+    q: "How long do custom earrings take?",
+    a: "Timing depends on the design and stones. We will give you a clear timeline during your consultation.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
+  },
+];

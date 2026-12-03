@@ -12,12 +12,14 @@ type PageHeroProps = {
   imageClass?: string;
   /** "upper" (default) sets the eyebrow in capitals; "normal" keeps the text as written. */
   eyebrowCase?: "upper" | "normal";
+  /** "strong" darkens more of the left side, for busy photos with the subject behind the copy. */
+  shade?: "default" | "strong";
   /** Flip the photo horizontally, as some Figma frames do. */
   mirror?: boolean;
 };
 
 /** Inner-page hero from the Figma page frames: full-width photo, left shade, copy on the left. */
-export default function PageHero({ eyebrow, title, text, cta, image, alt, imageClass = "object-center", mirror = false, eyebrowCase = "upper" }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, text, cta, image, alt, imageClass = "object-center", mirror = false, eyebrowCase = "upper", shade = "default" }: PageHeroProps) {
   return (
     <section className="relative w-full overflow-hidden">
       <Image
@@ -28,7 +30,12 @@ export default function PageHero({ eyebrow, title, text, cta, image, alt, imageC
         sizes="100vw"
         className={`object-cover ${imageClass} ${mirror ? "-scale-x-100" : ""} motion-safe:animate-[hero-zoom_7s_ease-out_both]`}
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/60 to-[rgba(102,102,102,0)]" />
+      <div
+        aria-hidden
+        className={`absolute inset-0 bg-gradient-to-r ${
+          shade === "strong" ? "from-black/85 via-black/60 via-45% to-black/0" : "from-black/60 to-[rgba(102,102,102,0)]"
+        }`}
+      />
       {/* Phones: the photo sits behind the copy, so add a little more shade there */}
       <div aria-hidden className="absolute inset-0 bg-black/25 md:hidden" />
       <div className="relative mx-auto flex min-h-[420px] w-full max-w-[1920px] flex-col justify-center px-5 py-12 md:min-h-[450px] md:py-20 laptop:px-10 desktop:px-20">

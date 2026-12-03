@@ -144,6 +144,7 @@ export const anniversaryRings: Ring[] = [
 import { catalogRings } from "./rings-catalog";
 import { catalogNecklaces } from "./necklaces-catalog";
 import { catalogBracelets } from "./bracelets-catalog";
+import { catalogEarrings } from "./earrings-catalog";
 
 export type RingCollection = {
   /** Listing page; detail pages live underneath it. */
@@ -231,10 +232,24 @@ export const collections = {
       sizes: ["6 in", "6.5 in", "7 in", "7.5 in", "8 in", "8.5 in"],
     },
   },
+  earrings: {
+    base: "/earrings",
+    noun: "earrings",
+    intro: "A selection of custom designs from our workshop. Customize the stones, setting, and metal in a personal consultation.",
+    allLabel: "Explore All Earrings",
+    story: "Every piece is different. Yours should be, too.",
+    headline: ["One of a kind.", "Made for you."],
+    rings: catalogEarrings,
+    options: {
+      stoneButton: "Choose your stones with our team",
+      sizeName: "earring back",
+      sizes: ["Push back", "Screw back", "Lever back"],
+    },
+  },
 } satisfies Record<string, RingCollection>;
 
 /** Alt text for a ring photo, without doubling "ring" when the name already ends with it. */
-export const ringAlt = (r: Ring, c: RingCollection) => (/\b(ring|necklace|pendant|band|bracelet|bangle|cuff)$/i.test(r.name) ? r.name : `${r.name} ${c.noun}`);
+export const ringAlt = (r: Ring, c: RingCollection) => (/\b(ring|necklace|pendant|band|bracelet|bangle|cuff|earrings|studs?)$/i.test(r.name) ? r.name : `${r.name} ${c.noun}`);
 
 export const ringHref = (c: RingCollection, slug: string) => `${c.base}/${slug}`;
 export const findRing = (c: RingCollection, slug: string) => c.rings.find((r) => r.slug === slug);
