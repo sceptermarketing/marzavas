@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/testimonials`, priority: 0.6, changeFrequency: "monthly" },
     { url: `${siteUrl}/contact`, priority: 0.7, changeFrequency: "yearly" },
     { url: `${siteUrl}/our-story`, priority: 0.6, changeFrequency: "yearly" },
-    { url: `${siteUrl}/history`, priority: 0.5, changeFrequency: "yearly" },
     { url: `${siteUrl}/engagement-rings`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${siteUrl}/jewelry/anniversary`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/rings`, priority: 0.7, changeFrequency: "monthly" },
