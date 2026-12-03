@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       { source: "/watches/brands/:slug", destination: "/general-brand-list/:slug", permanent: true },
       { source: "/services/clock-watch-repair", destination: "/clock-watch-repair", permanent: true },
       { source: "/services/clock-watch-repair/:slug", destination: "/clock-watch-repair/:slug", permanent: true },
+      { source: "/services/jewelry-repair", destination: "/jewelry-repair", permanent: true },
+      { source: "/services/jewelry-repair/:slug", destination: "/jewelry-repair/:slug", permanent: true },
       // Engagement Rings moved from /wedding/engagement-rings; its four earlier design pages are now one catalog.
       ...["two-tone-solitaire", "vintage-inspired-pave", "two-tone-pave", "classic-solitaire"].map((slug) => ({
         source: `/wedding/engagement-rings/${slug}`,

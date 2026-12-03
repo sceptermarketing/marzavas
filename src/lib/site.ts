@@ -136,7 +136,7 @@ export const mainNav: NavItem[] = [
         {
           title: "Repair",
           links: [
-            { label: "Jewelry Repair", href: "/services/jewelry-repair" },
+            { label: "Jewelry Repair", href: "/jewelry-repair" },
             { label: "Clock & Watch Repair", href: "/clock-watch-repair" },
           ],
         },
@@ -185,7 +185,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Services",
     links: [
       { label: "Custom Jewelry Design", href: "/custom-jewelry" },
-      { label: "Jewelry Repair", href: "/services/jewelry-repair" },
+      { label: "Jewelry Repair", href: "/jewelry-repair" },
       { label: "Clock & Watch Repair", href: "/clock-watch-repair" },
     ],
   },

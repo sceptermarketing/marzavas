@@ -89,7 +89,7 @@ import { catalogBracelets } from "./bracelets-catalog";
 import { catalogEarrings } from "./earrings-catalog";
 import { mensBands, womensBands } from "./bands-catalog";
 import { brandWatches, preOwnedRolex } from "./watches-catalog";
-import { repairServices } from "./repair-catalog";
+import { jewelryRepairServices, repairServices } from "./repair-catalog";
 
 export type RingCollection = {
   /** Listing page; detail pages live underneath it. */
@@ -391,6 +391,49 @@ export const collections = {
       moreHeading: "More repair services.",
       messageLabel: "What does it need?",
       messagePlaceholder: "Brand, what’s wrong, when you need it back",
+    },
+  },
+  jewelryRepair: {
+    base: "/jewelry-repair",
+    noun: "repair",
+    intro: "From ring sizing to pearl restringing, our jewelers repair and restore all kinds of jewelry. Bring yours in for a free estimate.",
+    allLabel: "Explore All Repair Services",
+    story: "Every piece carries a memory. We help it last.",
+    headline: ["Careful work,", "right here in Lorain."],
+    rings: jewelryRepairServices,
+    options: {
+      stoneButton: "Ask about this repair",
+      sizeName: "turnaround",
+      sizes: ["Standard", "As soon as possible"],
+      yours: "Tell us about your jewelry and what it needs. Our jeweler will give you a free estimate before any work begins.",
+      stoneLabel: "Estimate",
+      stoneNote: "Free, before any work begins",
+      sizeNote: "Many repairs are done in a few days.",
+    },
+    copy: {
+      heading: "Find the right repair.",
+      unit: ["Service", "Services"],
+      numberLabel: "",
+      filterable: false,
+      captionTag: "In our Lorain store",
+      disclaimer: "Photos are examples. Your jeweler will confirm what your piece needs, the price, and timing.",
+      yoursHeading: "Request a repair estimate",
+      priceNote: "Free estimate",
+      styleLabel: "Service",
+      metalLabel: "Item",
+      metalNote: "Rings, necklaces, bracelets and earrings",
+      metals: ["Ring", "Necklace or chain", "Pendant", "Bracelet", "Earrings", "Other"],
+      followUp: "Our team will follow up with an estimate and timing.",
+      glanceTitle: "Repair at a glance",
+      glanceRows: [
+        ["Estimate", "Free, before any work begins"],
+        ["Where", "In our Lorain workshop"],
+        ["Metals", "Gold, platinum and silver"],
+      ],
+      glanceNote: "Pricing and timing depend on the piece and are confirmed after an inspection.",
+      moreHeading: "More repair services.",
+      messageLabel: "What does it need?",
+      messagePlaceholder: "What’s wrong, the metal, when you need it back",
     },
   },
 } satisfies Record<string, RingCollection>;

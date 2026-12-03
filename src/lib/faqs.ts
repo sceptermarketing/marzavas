@@ -378,3 +378,31 @@ export const repairFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Yes. We service fine mechanical watches, and we also carry pre-owned Rolex and other watch brands.",
   },
 ];
+
+/** Jewelry Repair FAQs. */
+export const jewelryRepairFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of jewelry do you repair?",
+    a: "Rings, necklaces, chains, bracelets, earrings, and pendants in gold, platinum, and silver, from everyday pieces to family heirlooms.",
+  },
+  {
+    q: "Can you resize my ring?",
+    a: "Yes. Most rings can be sized up or down. Our jeweler will check the design and stones and let you know the best way to do it.",
+  },
+  {
+    q: "How much will my repair cost?",
+    a: "Estimates are free. Our jeweler looks at your piece and gives you a price before any work begins.",
+  },
+  {
+    q: "How long does a jewelry repair take?",
+    a: "Many repairs take just a few days. We will give you a timeline with your estimate, and let you know if a rush is possible.",
+  },
+  {
+    q: "Is my jewelry safe while it is being repaired?",
+    a: "Yes. Repairs are done in our own Lorain workshop, and we note the condition of your piece when you drop it off.",
+  },
+  {
+    q: "How often should I have my jewelry checked?",
+    a: "We recommend a check of prongs and clasps about once a year, along with a professional cleaning.",
+  },
+];

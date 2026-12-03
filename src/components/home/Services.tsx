@@ -22,7 +22,7 @@ const services = [
   {
     title: "Jewelry Repair",
     text: "Sizing, repairs, and restoration to keep the pieces you love wearable.",
-    href: "/services/jewelry-repair",
+    href: "/jewelry-repair",
     icon: <img alt="" src="/images/icons/repair.svg" className="size-7" />,
   },
   {
