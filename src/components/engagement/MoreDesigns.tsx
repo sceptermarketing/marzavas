@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import Icon, { icons } from "../Icon";
+import RingCard from "./RingCard";
 import { ringAlt, ringHref, type RingCollection } from "@/lib/ring-collections";
 
-/** Figma "Classic solitaire — Product detail" › More designs (2026:18832). */
+/** Figma "Classic Solitaire · Product Detail — Quote Flow" › More designs (2098:2825). */
 export default function MoreDesigns({ collection, current }: { collection: RingCollection; current?: string }) {
   // Small collections show all four designs, as in Figma; larger ones show four others.
   const rings = collection.rings.length > 4 ? collection.rings.filter((r) => r.slug !== current).slice(0, 4) : collection.rings;
@@ -17,30 +17,11 @@ export default function MoreDesigns({ collection, current }: { collection: RingC
             <Icon {...icons.arrowRightBold} />
           </Link>
         </div>
-        <ul data-reveal-stagger className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+        <ul data-reveal-stagger className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {rings.map((d) => (
             <li key={d.slug}>
-              <Link href={ringHref(collection, d.slug)} className="group flex flex-col gap-3 sm:gap-4">
-                <span className="flex h-[140px] items-center justify-center overflow-hidden rounded-[8px] bg-white px-2 sm:h-[205px]">
-                  <span className="relative h-[110px] w-full sm:h-[160px]">
-                    <Image
-                      src={d.card}
-                      alt={ringAlt(d, collection)}
-                      fill
-                      sizes="(min-width: 1024px) 286px, 45vw"
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </span>
-                </span>
-                <span className="flex flex-col gap-2">
-                  <span className="font-serif text-[20px] leading-[1.2] font-bold sm:text-[26px]">{d.name}</span>
-                  <span className="text-[13px] leading-[1.5] text-black/60 sm:text-[14px]">{d.text}</span>
-                  <span className="flex items-center gap-1.5 text-[13px] leading-[normal] font-bold whitespace-nowrap sm:gap-[10px] sm:text-[16px]">
-                    Explore this design
-                    <Icon {...icons.arrowRightBold} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </span>
-              </Link>
+              {/* Catalog renders fill the photo; Figma cut-outs sit on white. */}
+              <RingCard ring={d} href={ringHref(collection, d.slug)} alt={ringAlt(d, collection)} fit={"code" in d ? "cover" : "contain"} flush />
             </li>
           ))}
         </ul>

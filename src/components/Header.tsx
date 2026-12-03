@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon, { icons } from "./Icon";
+import SavedLink from "./quote/SavedLink";
 import { mainNav, site, type NavPanel } from "@/lib/site";
 
 export default function Header() {
@@ -123,12 +124,7 @@ export default function Header() {
             <Link href="/search" aria-label="Search" className="hidden sm:block">
               <Icon {...icons.search} />
             </Link>
-            <Link href="/collections" aria-label="Collections" className="hidden sm:block">
-              <Icon {...icons.bookmark} />
-            </Link>
-            <Link href="/jewelry" aria-label="Shop jewelry" className="hidden sm:block">
-              <Icon {...icons.bag} />
-            </Link>
+            <SavedLink />
             <span aria-hidden className="hidden h-[21px] w-px bg-[#d9d9d9] lg:block" />
             <div className="flex items-center gap-3">
               <Link

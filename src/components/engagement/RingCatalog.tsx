@@ -38,8 +38,19 @@ function Chip<T extends string>({ value, on, toggle }: { value: T; on: boolean; 
  * Figma "Engagement Rings" (2062:26157) collection with search/filter/sort toolbar and Load More,
  * for collections too large to show at once (the Rings page).
  */
-export default function RingCatalog({ collection }: { collection: RingCollection }) {
+export default function RingCatalog({
+  collection,
+  layout = "count",
+}: {
+  collection: RingCollection;
+  /** "count": "N Styles Found" toolbar (Figma Engagement Rings); "bands": Filter left, Sort right, centered Load More with progress (Figma Men's Wedding Bands). */
+  layout?: "count" | "bands";
+}) {
   const all = collection.rings as CatalogRing[];
+  const bands = layout === "bands";
+  // Only offer filter options this collection actually has.
+  const metalChoices = metalTones.filter((m) => all.some((r) => r.metal === m));
+  const stoneChoices = stoneColors.filter((s) => all.some((r) => r.stone === s));
   const [metals, setMetals] = useState<MetalTone[]>([]);
   const [stones, setStones] = useState<StoneColor[]>([]);
   const [sort, setSort] = useState<SortId>("featured");
@@ -84,7 +95,7 @@ export default function RingCatalog({ collection }: { collection: RingCollection
 
   return (
     <section id="ring-styles" className="scroll-mt-[110px] bg-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-12 px-5 py-12 md:py-16 lg:py-[72px] laptop:px-10 desktop:px-20">
+      <div className={`mx-auto flex w-full max-w-[1920px] flex-col px-5 py-12 md:py-16 lg:py-[72px] laptop:px-10 desktop:px-20 ${bands ? "gap-6" : "gap-12"}`}>
         <div data-reveal-stagger className="flex flex-col items-center gap-4 text-center">
           <h2 className="heading-xl">Find your starting style.</h2>
           <p className="text-[16px] leading-[1.5]">{collection.intro}</p>
@@ -93,10 +104,12 @@ export default function RingCatalog({ collection }: { collection: RingCollection
         {/* Toolbar */}
         <div data-reveal className="flex flex-col gap-4">
           <div className="flex min-h-[50px] flex-wrap items-center justify-between gap-3">
-            <p aria-live="polite" className="text-[16px] leading-[1.45] font-medium text-[#171b18] md:text-[18px]">
-              {list.length} {list.length === 1 ? "Style" : "Styles"} Found
-            </p>
-            <div className="ml-auto flex items-center gap-3">
+            {!bands && (
+              <p aria-live="polite" className="text-[16px] leading-[1.45] font-medium text-[#171b18] md:text-[18px]">
+                {list.length} {list.length === 1 ? "Style" : "Styles"} Found
+              </p>
+            )}
+            <div className={`flex items-center gap-3 ${bands ? "w-full justify-between" : "ml-auto"}`}>
               <button
                 type="button"
                 aria-expanded={panel === "filter"}
@@ -157,7 +170,7 @@ export default function RingCatalog({ collection }: { collection: RingCollection
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-[14px] leading-[1.5] font-bold">Metal tone</legend>
                 <div className="flex flex-wrap gap-2">
-                  {metalTones.map((m) => (
+                  {metalChoices.map((m) => (
                     <Chip key={m} value={m} on={metals.includes(m)} toggle={toggle(setMetals)} />
                   ))}
                 </div>
@@ -165,7 +178,7 @@ export default function RingCatalog({ collection }: { collection: RingCollection
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-[14px] leading-[1.5] font-bold">Stone color</legend>
                 <div className="flex flex-wrap gap-2">
-                  {stoneColors.map((s) => (
+                  {stoneChoices.map((s) => (
                     <Chip key={s} value={s} on={stones.includes(s)} toggle={toggle(setStones)} />
                   ))}
                 </div>
@@ -181,7 +194,7 @@ export default function RingCatalog({ collection }: { collection: RingCollection
         </div>
 
         {visible.length ? (
-          <ul data-reveal-stagger className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-y-12">
+          <ul data-reveal-stagger className={`grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 ${bands ? "" : "lg:gap-y-12"}`}>
             {visible.map((r, i) => (
               <li key={r.slug} className={i >= PAGE ? "motion-safe:animate-[fade-in_400ms_ease-out]" : ""}>
                 <RingCard ring={r} href={ringHref(collection, r.slug)} alt={`${r.name}, style ${r.code}`} fit="cover" />
@@ -197,24 +210,49 @@ export default function RingCatalog({ collection }: { collection: RingCollection
           </div>
         )}
 
-        {list.length > 0 && (
-          <div className="flex flex-col gap-[18px]">
-            <p className="text-[12px] leading-[1.5] text-[#626262]">
-              Showing {visible.length} of {list.length} {list.length === 1 ? "style" : "styles"}
-            </p>
-            {visible.length < list.length && (
-              <button
-                type="button"
-                onClick={() => setShown((n) => n + PAGE)}
-                className="w-full cursor-pointer rounded-[3px] bg-surface px-5 py-[15px] text-[13px] leading-[1.5] font-medium text-[#202824] transition-colors hover:bg-neutral-200"
-              >
-                Load More Styles
-              </button>
-            )}
-          </div>
-        )}
+        {list.length > 0 &&
+          (bands ? (
+            <div className="flex flex-col items-center gap-[10px]">
+              <p aria-live="polite" className="text-[13px] leading-[18px] text-black/60">
+                Showing {visible.length} of {list.length} {list.length === 1 ? "style" : "styles"}
+              </p>
+              <span aria-hidden className="relative h-[2px] w-40 bg-black/20">
+                <span className="absolute inset-y-0 left-0 bg-black transition-[width] duration-500" style={{ width: `${(visible.length / list.length) * 100}%` }} />
+              </span>
+              {visible.length < list.length && (
+                <button
+                  type="button"
+                  onClick={() => setShown((n) => n + PAGE)}
+                  className="h-[54px] cursor-pointer rounded-[12px] bg-black px-6 text-[16px] leading-[normal] font-bold text-white transition-colors hover:bg-neutral-800"
+                >
+                  Load More Styles
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-[18px]">
+              <p className="text-[12px] leading-[1.5] text-[#626262]">
+                Showing {visible.length} of {list.length} {list.length === 1 ? "style" : "styles"}
+              </p>
+              {visible.length < list.length && (
+                <button
+                  type="button"
+                  onClick={() => setShown((n) => n + PAGE)}
+                  className="w-full cursor-pointer rounded-[3px] bg-surface px-5 py-[15px] text-[13px] leading-[1.5] font-medium text-[#202824] transition-colors hover:bg-neutral-200"
+                >
+                  Load More Styles
+                </button>
+              )}
+            </div>
+          ))}
 
-        <GuidanceBar />
+        {bands ? (
+          <div className="mt-6">
+            <GuidanceBar />
+          </div>
+        ) : (
+          <GuidanceBar />
+        )}
       </div>
     </section>
   );

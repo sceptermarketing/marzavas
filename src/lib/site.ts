@@ -69,8 +69,8 @@ export const mainNav: NavItem[] = [
           title: "Bridal",
           links: [
             { label: "Engagement Rings", href: "/engagement-rings" },
-            { label: "Women’s Wedding Bands", href: "/wedding/womens-wedding-bands" },
-            { label: "Men’s Wedding Bands", href: "/wedding/mens-wedding-bands" },
+            { label: "Women’s Wedding Bands", href: "/womens-wedding-bands" },
+            { label: "Men’s Wedding Bands", href: "/mens-wedding-bands" },
           ],
         },
         { title: "Milestones", links: [{ label: "Anniversary", href: "/jewelry/anniversary" }] },
@@ -170,7 +170,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Shop",
     links: [
       { label: "Engagement Rings", href: "/engagement-rings" },
-      { label: "Wedding Bands", href: "/wedding/wedding-bands" },
+      { label: "Wedding Bands", href: "/womens-wedding-bands" },
       { label: "Fine Jewelry", href: "/jewelry" },
       { label: "Custom Designs", href: "/custom-jewelry" },
       { label: "Collections", href: "/collections" },

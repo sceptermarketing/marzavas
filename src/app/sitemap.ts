@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/necklaces`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/bracelets`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/earrings`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${siteUrl}/mens-wedding-bands`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${siteUrl}/womens-wedding-bands`, priority: 0.7, changeFrequency: "monthly" },
     ...Object.values(collections).flatMap((c) =>
       c.rings.map((r) => ({ url: `${siteUrl}${ringHref(c, r.slug)}`, priority: 0.6, changeFrequency: "monthly" as const })),
     ),

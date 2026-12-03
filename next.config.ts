@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   // Catalog pages live at the top level (/rings, /necklaces); keep the old /jewelry/… links working.
   async redirects() {
     return [
+      { source: "/wedding/mens-wedding-bands", destination: "/mens-wedding-bands", permanent: true },
+      { source: "/wedding/mens-bands", destination: "/mens-wedding-bands", permanent: true },
+      { source: "/wedding/womens-wedding-bands", destination: "/womens-wedding-bands", permanent: true },
+      { source: "/wedding/wedding-bands", destination: "/womens-wedding-bands", permanent: true },
       // The Our History page was removed; About Us (/our-story) tells the story now.
       { source: "/history", destination: "/our-story", permanent: true },
       // Engagement Rings moved from /wedding/engagement-rings; its four earlier design pages are now one catalog.

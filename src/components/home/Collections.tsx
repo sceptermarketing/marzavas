@@ -34,7 +34,7 @@ const collections: Collection[] = [
     src: "/images/col-anniversary.jpg",
     overlay: "linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2))",
   },
-  { label: "Men’s Bands", href: "/wedding/mens-bands", src: "/images/col-mens.jpg" },
+  { label: "Men’s Bands", href: "/mens-wedding-bands", src: "/images/col-mens.jpg" },
   {
     label: "Bracelets",
     href: "/bracelets",

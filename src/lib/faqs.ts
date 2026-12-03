@@ -290,3 +290,35 @@ export const earringsFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
   },
 ];
+
+/** Wedding band page FAQs (Men's and Women's Wedding Bands). */
+export const bandsFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What styles of wedding bands do you offer?",
+    a: "Classic comfort fit, flat and domed profiles, hammered and brushed finishes, diamond bands, and bands designed to match an engagement ring.",
+  },
+  {
+    q: "Can I customize my wedding band?",
+    a: "Yes. Choose the metal, width, profile, and finish, add diamonds or engraving, and we will make it yours.",
+  },
+  {
+    q: "What metals are available for wedding bands?",
+    a: "We work with white, yellow, and rose gold and platinum, as well as alternative metals. Ask our team which suit the way you live.",
+  },
+  {
+    q: "What is a comfort fit band?",
+    a: "A comfort fit band is slightly rounded on the inside, so it slides on easily and sits comfortably all day.",
+  },
+  {
+    q: "Can you match a band to my engagement ring?",
+    a: "Yes. Bring in your engagement ring and we will design or fit a band that sits beautifully beside it.",
+  },
+  {
+    q: "Can you engrave my wedding band?",
+    a: "Yes. A name, a date, or a few words that mean something to you can be engraved inside the band.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Pick a style you love, then book a consultation. We will help you choose the metal, width, finish, and size from there.",
+  },
+];

@@ -5,8 +5,8 @@ import type { Ring } from "./ring-collections";
  * Photo files keep the live site's style codes; names, metal tones and stone colors were written
  * from the photos.
  */
-export const metalTones = ["White", "Yellow", "Rose", "Two-tone"] as const;
-export const stoneColors = ["Diamond", "Blue", "Green", "Red", "Pink", "Purple", "Yellow & brown", "Multicolor", "Other"] as const;
+export const metalTones = ["White", "Yellow", "Rose", "Two-tone", "Black"] as const;
+export const stoneColors = ["Diamond", "Blue", "Green", "Red", "Pink", "Purple", "Yellow & brown", "Multicolor", "Other", "No stones"] as const;
 export type MetalTone = (typeof metalTones)[number];
 export type StoneColor = (typeof stoneColors)[number];
 
@@ -20,6 +20,7 @@ const metalWords: Record<MetalTone, string> = {
   Yellow: "Yellow gold",
   Rose: "Rose gold",
   "Two-tone": "Two-tone",
+  Black: "Black metal",
 };
 const small = new Set(["and", "or", "of", "with", "the", "a", "in"]);
 /** Title case that keeps short joining words lowercase ("Pink and Diamond Halo Pendant"). */

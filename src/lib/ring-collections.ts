@@ -87,6 +87,7 @@ import { catalogEngagement } from "./engagement-catalog";
 import { catalogNecklaces } from "./necklaces-catalog";
 import { catalogBracelets } from "./bracelets-catalog";
 import { catalogEarrings } from "./earrings-catalog";
+import { mensBands, womensBands } from "./bands-catalog";
 
 export type RingCollection = {
   /** Listing page; detail pages live underneath it. */
@@ -106,6 +107,11 @@ export type RingCollection = {
     sizeName: string;
     sizes: string[];
     sizeGuide?: { label: string; href: string };
+    /** Figma Quote Flow "Make this design yours" copy and info rows. */
+    yours: string;
+    stoneLabel: string;
+    stoneNote: string;
+    sizeNote: string;
   };
 };
 
@@ -116,6 +122,10 @@ export const ringOptions = {
   sizeName: "ring size",
   sizes: ringSizes,
   sizeGuide: { label: "Ring size guide", href: "/ring-sizing" },
+  yours: "Our jeweler will help you choose a center stone, metal and ring size. You don’t need to decide before asking for a quote.",
+  stoneLabel: "Center Stone",
+  stoneNote: "Discuss type, shape and size with our jeweler",
+  sizeNote: "Not sure? We can help you find your fit.",
 };
 
 export const collections = {
@@ -158,6 +168,10 @@ export const collections = {
       stoneButton: "Choose your stones with our team",
       sizeName: "chain length",
       sizes: ["16 in", "18 in", "20 in", "22 in", "24 in"],
+      yours: "Our jeweler will help you choose the stones, metal and chain length. You don’t need to decide before asking for a quote.",
+      stoneLabel: "Stones",
+      stoneNote: "Discuss type, shape and size with our jeweler",
+      sizeNote: "Not sure? We can help you choose a length.",
     },
   },
   bracelets: {
@@ -172,6 +186,10 @@ export const collections = {
       stoneButton: "Choose your stones with our team",
       sizeName: "wrist size",
       sizes: ["6 in", "6.5 in", "7 in", "7.5 in", "8 in", "8.5 in"],
+      yours: "Our jeweler will help you choose the stones, metal and fit. You don’t need to decide before asking for a quote.",
+      stoneLabel: "Stones",
+      stoneNote: "Discuss type, shape and size with our jeweler",
+      sizeNote: "Not sure? We can help you find your fit.",
     },
   },
   earrings: {
@@ -186,6 +204,42 @@ export const collections = {
       stoneButton: "Choose your stones with our team",
       sizeName: "earring back",
       sizes: ["Push back", "Screw back", "Lever back"],
+      yours: "Our jeweler will help you choose the stones, metal and earring backs. You don’t need to decide before asking for a quote.",
+      stoneLabel: "Stones",
+      stoneNote: "Discuss type, shape and size with our jeweler",
+      sizeNote: "Push back, screw back or lever back.",
+    },
+  },
+  mensBands: {
+    base: "/mens-wedding-bands",
+    noun: "wedding band",
+    intro: "A selection of design inspiration. Customize the metal, width, and finish in a personal consultation.",
+    allLabel: "Explore All Wedding Bands",
+    story: "Every commitment is different. Your band should be, too.",
+    headline: ["Made for every day.", "Made to last."],
+    rings: mensBands,
+    options: {
+      stoneButton: "Choose your finish with our team",
+      sizeName: "ring size",
+      sizes: ringSizes,
+      sizeGuide: { label: "Ring size guide", href: "/ring-sizing" },
+      yours: "Our jeweler will help you choose the metal, width, finish and ring size. You don’t need to decide before asking for a quote.",
+      stoneLabel: "Width & Finish",
+      stoneNote: "Discuss width, profile and finish with our jeweler",
+      sizeNote: "Not sure? We can help you find your fit.",
+    },
+  },
+  womensBands: {
+    base: "/womens-wedding-bands",
+    noun: "bridal set",
+    intro: "A selection of bridal sets and band designs from our workshop. Customize the stones, setting, and metal in a personal consultation.",
+    allLabel: "Explore All Wedding Bands",
+    story: "Every love story is different. Your band should be, too.",
+    headline: ["A perfect match.", "Made for each other."],
+    rings: womensBands,
+    options: {
+      ...ringOptions,
+      yours: "Our jeweler will help you choose a band to match your engagement ring, plus the metal and ring size. You don’t need to decide before asking for a quote.",
     },
   },
 } satisfies Record<string, RingCollection>;

@@ -1,11 +1,11 @@
-import Button from "../Button";
-import type { Ring, RingCollection } from "@/lib/ring-collections";
+import QuoteButton from "../quote/QuoteButton";
+import { ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
 
-/** Figma "Classic solitaire — Product detail" › Design details (2026:18806). */
+/** Figma "Classic Solitaire · Product Detail — Quote Flow" › Design details (2098:2799). */
 export default function DesignDetails({ ring, collection }: { ring: Ring; collection: RingCollection }) {
   const rows = [
     ["Style", ring.style],
-    ["Center stone", "Selected with you"],
+    [(collection.options ?? ringOptions).stoneLabel, "Selected with you"],
     ["Metal", "Explore options in store"],
     ["Customization", "Stone, setting & metal"],
   ];
@@ -20,9 +20,7 @@ export default function DesignDetails({ ring, collection }: { ring: Ring; collec
           </h2>
           <p className="max-w-[560px] text-[16px] leading-[1.5]">{ring.details[0]}</p>
           <p className="max-w-[560px] text-[16px] leading-[1.5]">{ring.details[1]}</p>
-          <Button href="/contact" className="h-[54px]">
-            Book a consultation
-          </Button>
+          <QuoteButton />
         </div>
 
         <div data-reveal="right" className="flex w-full min-w-0 flex-1 flex-col gap-4 rounded-[16px] bg-surface p-6">
