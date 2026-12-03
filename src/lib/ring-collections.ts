@@ -88,6 +88,8 @@ import { catalogNecklaces } from "./necklaces-catalog";
 import { catalogBracelets } from "./bracelets-catalog";
 import { catalogEarrings } from "./earrings-catalog";
 import { mensBands, womensBands } from "./bands-catalog";
+import { brandWatches, preOwnedRolex } from "./watches-catalog";
+import { repairServices } from "./repair-catalog";
 
 export type RingCollection = {
   /** Listing page; detail pages live underneath it. */
@@ -113,6 +115,90 @@ export type RingCollection = {
     stoneNote: string;
     sizeNote: string;
   };
+  /** Wording for collections that aren't custom jewelry (the watch pages); see ringCopy for the defaults. */
+  copy?: Partial<CollectionCopy>;
+};
+
+export type CollectionCopy = {
+  /** Catalog heading and the word used for counts ("12 Styles Found", "Load More Styles"). */
+  heading: string;
+  unit: [singular: string, plural: string];
+  /** Sort menu wording ("Style number: low to high") and card alt text ("…, style 1234"). */
+  numberLabel: string;
+  filterLabels: [metal: string, stone: string];
+  /** false hides the Filter and Sort buttons (Clock & Watch Repair). */
+  filterable: boolean;
+  /** Detail page wording. */
+  captionTag: string;
+  disclaimer: string;
+  yoursHeading: string;
+  priceNote: string;
+  styleLabel: string;
+  metalLabel: string;
+  metalNote: string;
+  metals?: string[];
+  followUp: string;
+  glanceTitle: string;
+  /** Rows after "Style" in the at-a-glance card; null keeps the jewelry rows. */
+  glanceRows: [string, string][] | null;
+  glanceNote: string;
+  moreHeading: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+};
+
+export const ringCopy: CollectionCopy = {
+  heading: "Find your starting style.",
+  unit: ["Style", "Styles"],
+  numberLabel: "Style number",
+  filterLabels: ["Metal tone", "Stone color"],
+  filterable: true,
+  captionTag: "Design inspiration",
+  disclaimer: "Shown as design inspiration. Final stone, metal, and setting details are selected with our team.",
+  yoursHeading: "Make this design yours",
+  priceNote: "Pricing by quote",
+  styleLabel: "Style",
+  metalLabel: "Metal",
+  metalNote: "White gold, yellow gold or rose gold",
+  followUp: "Our team will follow up to discuss your design and pricing.",
+  glanceTitle: "Design at a glance",
+  glanceRows: null,
+  glanceNote: "Images are for inspiration. Final details and pricing are confirmed during your consultation.",
+  moreHeading: "A few more starting points.",
+  messageLabel: "Tell us about your ideas",
+  messagePlaceholder: "Stone, budget, timeline, or anything else",
+};
+export const copyOf = (c: RingCollection): CollectionCopy => ({ ...ringCopy, ...c.copy });
+
+/* Watch pages: same layout, watch wording. */
+const watchOptions = {
+  stoneButton: "Ask about this watch",
+  sizeName: "wrist size",
+  sizes: ["6 in", "6.5 in", "7 in", "7.5 in", "8 in", "8.5 in"],
+  yours: "Ask us about this watch’s condition, service history, box and papers. We can size the bracelet before you take it home.",
+  stoneLabel: "Condition",
+  stoneNote: "Inspected by our watch technician",
+  sizeNote: "We size bracelets in store.",
+};
+const watchCopy: Partial<CollectionCopy> = {
+  heading: "Find your next timepiece.",
+  unit: ["Watch", "Watches"],
+  numberLabel: "Stock number",
+  filterLabels: ["Case metal", "Dial color"],
+  yoursHeading: "Ask about this watch",
+  metalNote: "As shown",
+  metals: ["Stainless steel", "Yellow gold", "Steel and gold", "Other"],
+  followUp: "Our team will follow up with availability and pricing.",
+  glanceTitle: "Watch at a glance",
+  glanceRows: [
+    ["Condition", "Inspected by our watch technician"],
+    ["Sizing", "Bracelet sized in store"],
+    ["Service", "Clock & watch repair on site"],
+  ],
+  glanceNote: "Sample listing. Availability, condition and pricing are confirmed by our team.",
+  moreHeading: "A few more watches.",
+  messageLabel: "Anything we should know?",
+  messagePlaceholder: "Box and papers, budget, trade-in, or anything else",
 };
 
 /* US ring sizes 3–13 in half sizes. */
@@ -242,10 +328,75 @@ export const collections = {
       yours: "Our jeweler will help you choose a band to match your engagement ring, plus the metal and ring size. You don’t need to decide before asking for a quote.",
     },
   },
+  preOwnedRolex: {
+    base: "/pre-owned-rolex",
+    noun: "watch",
+    intro: "We inventory a variety of pre-owned Rolex watches. Visit our Lorain store to see them in person, or ask about a specific model.",
+    allLabel: "Explore All Pre-Owned Rolex",
+    story: "Every Rolex has a story. Yours starts here.",
+    headline: ["Built to last.", "Ready for its next chapter."],
+    rings: preOwnedRolex,
+    options: watchOptions,
+    copy: { ...watchCopy, captionTag: "Pre-owned", disclaimer: "Sample listing. Ask our team about current pre-owned Rolex inventory, condition, and pricing." },
+  },
+  brandWatches: {
+    base: "/general-brand-list",
+    noun: "watch",
+    intro: "We inventory a variety of watches. We’re working to get more of our products online, so check back soon or contact us about a specific brand.",
+    allLabel: "Explore All Watch Brands",
+    story: "Every watch keeps a story. Find yours.",
+    headline: ["Fine watches,", "chosen with care."],
+    rings: brandWatches,
+    options: watchOptions,
+    copy: { ...watchCopy, captionTag: "Watch brands", disclaimer: "Sample listing. Ask our team about current watch inventory, condition, and pricing." },
+  },
+  repair: {
+    base: "/clock-watch-repair",
+    noun: "repair",
+    intro: "We repair a variety of clocks and watches, from a quick battery change to a full overhaul. Bring yours in for a free estimate.",
+    allLabel: "Explore All Repair Services",
+    story: "Every timepiece keeps a story. We keep it running.",
+    headline: ["Careful work,", "right here in Lorain."],
+    rings: repairServices,
+    options: {
+      stoneButton: "Ask about this repair",
+      sizeName: "turnaround",
+      sizes: ["Standard", "As soon as possible"],
+      yours: "Tell us about your watch or clock and what it needs. Our technician will give you a free estimate before any work begins.",
+      stoneLabel: "Estimate",
+      stoneNote: "Free, before any work begins",
+      sizeNote: "Many watch repairs are done while you wait.",
+    },
+    copy: {
+      heading: "Find the right repair.",
+      unit: ["Service", "Services"],
+      numberLabel: "",
+      filterable: false,
+      captionTag: "In our Lorain store",
+      disclaimer: "Photos are examples. Your technician will confirm what your watch or clock needs, the price, and timing.",
+      yoursHeading: "Request a repair estimate",
+      priceNote: "Free estimate",
+      styleLabel: "Service",
+      metalLabel: "Item",
+      metalNote: "Watches, pocket watches and clocks",
+      metals: ["Wristwatch", "Pocket watch", "Wall clock", "Mantel clock", "Grandfather clock", "Other"],
+      followUp: "Our team will follow up with an estimate and timing.",
+      glanceTitle: "Repair at a glance",
+      glanceRows: [
+        ["Estimate", "Free, before any work begins"],
+        ["Where", "In our Lorain store"],
+        ["Timing", "Many watch repairs while you wait"],
+      ],
+      glanceNote: "Pricing and timing depend on the piece and are confirmed after an inspection.",
+      moreHeading: "More repair services.",
+      messageLabel: "What does it need?",
+      messagePlaceholder: "Brand, what’s wrong, when you need it back",
+    },
+  },
 } satisfies Record<string, RingCollection>;
 
 /** Alt text for a ring photo, without doubling "ring" when the name already ends with it. */
-export const ringAlt = (r: Ring, c: RingCollection) => (/\b(ring|necklace|pendant|band|bracelet|bangle|cuff|earrings|studs?)$/i.test(r.name) ? r.name : `${r.name} ${c.noun}`);
+export const ringAlt = (r: Ring, c: RingCollection) => (c.noun === "repair" || /\b(ring|necklace|pendant|band|bracelet|bangle|cuff|earrings|studs?|watch)$/i.test(r.name) ? r.name : `${r.name} ${c.noun}`);
 
 export const ringHref = (c: RingCollection, slug: string) => `${c.base}/${slug}`;
 export const findRing = (c: RingCollection, slug: string) => c.rings.find((r) => r.slug === slug);

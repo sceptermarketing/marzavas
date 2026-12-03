@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Icon, { icons } from "../Icon";
 import RingCard from "./RingCard";
-import { ringAlt, ringHref, type RingCollection } from "@/lib/ring-collections";
+import { copyOf, ringAlt, ringHref, type RingCollection } from "@/lib/ring-collections";
 
 /** Figma "Classic Solitaire · Product Detail — Quote Flow" › More designs (2098:2825). */
 export default function MoreDesigns({ collection, current }: { collection: RingCollection; current?: string }) {
@@ -11,7 +11,7 @@ export default function MoreDesigns({ collection, current }: { collection: RingC
     <section className="bg-surface">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-7 px-5 py-12 md:py-16 lg:py-20 laptop:px-10 desktop:px-20">
         <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <h2 className="heading-xl text-[#161616]">A few more starting points.</h2>
+          <h2 className="heading-xl text-[#161616]">{copyOf(collection).moreHeading}</h2>
           <Link href={collection.base} className="flex items-center gap-[10px] text-[16px] leading-[normal] font-bold whitespace-nowrap hover:opacity-70">
             {collection.allLabel}
             <Icon {...icons.arrowRightBold} />

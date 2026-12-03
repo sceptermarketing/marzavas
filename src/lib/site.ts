@@ -110,11 +110,11 @@ export const mainNav: NavItem[] = [
         {
           title: "Explore Watches",
           links: [
-            { label: "Pre-Owned Rolex", href: "/watches/pre-owned-rolex" },
-            { label: "Watch Brands", href: "/watches/brands" },
+            { label: "Pre-Owned Rolex", href: "/pre-owned-rolex" },
+            { label: "Watch Brands", href: "/general-brand-list" },
           ],
         },
-        { title: "Watch Care", links: [{ label: "Clock & Watch Repair", href: "/services/clock-watch-repair" }] },
+        { title: "Watch Care", links: [{ label: "Clock & Watch Repair", href: "/clock-watch-repair" }] },
       ],
       feature: {
         kind: "card",
@@ -137,7 +137,7 @@ export const mainNav: NavItem[] = [
           title: "Repair",
           links: [
             { label: "Jewelry Repair", href: "/services/jewelry-repair" },
-            { label: "Clock & Watch Repair", href: "/services/clock-watch-repair" },
+            { label: "Clock & Watch Repair", href: "/clock-watch-repair" },
           ],
         },
         { title: "Design", links: [{ label: "Custom Jewelry Design", href: "/custom-jewelry" }] },
@@ -186,7 +186,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Custom Jewelry Design", href: "/custom-jewelry" },
       { label: "Jewelry Repair", href: "/services/jewelry-repair" },
-      { label: "Clock & Watch Repair", href: "/services/clock-watch-repair" },
+      { label: "Clock & Watch Repair", href: "/clock-watch-repair" },
     ],
   },
   {

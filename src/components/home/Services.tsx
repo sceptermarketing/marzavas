@@ -28,13 +28,13 @@ const services = [
   {
     title: "Clock & Watch Repair",
     text: "Careful service and repair for your watches and clocks.",
-    href: "/services/clock-watch-repair",
+    href: "/clock-watch-repair",
     icon: <img alt="" src="/images/icons/clock.svg" className="size-7" />,
   },
   {
     title: "Pre-Owned Rolex",
     text: "A hand-picked selection of pre-owned Rolex watches.",
-    href: "/watches/pre-owned-rolex",
+    href: "/pre-owned-rolex",
     icon: <img alt="" src="/images/icons/watch.svg" className="size-7" />,
   },
 ];

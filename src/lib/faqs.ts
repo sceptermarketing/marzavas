@@ -322,3 +322,59 @@ export const bandsFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a style you love, then book a consultation. We will help you choose the metal, width, finish, and size from there.",
   },
 ];
+
+/** Watch page FAQs (Pre-Owned Rolex and General Brand List). */
+export const watchFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "Are your pre-owned watches authentic?",
+    a: "Yes. Every watch is checked by our watch technician before it goes on display, and we are happy to talk you through what we found.",
+  },
+  {
+    q: "Do your watches come with box and papers?",
+    a: "Some do and some don’t. Ask about a specific watch and we will tell you exactly what is included.",
+  },
+  {
+    q: "Can you size the bracelet for me?",
+    a: "Yes. We size bracelets in store, usually while you wait, and can fit a new strap if you prefer.",
+  },
+  {
+    q: "Do you take watches in trade?",
+    a: "Ask our team. We are happy to look at your watch and talk about a trade toward one in our case.",
+  },
+  {
+    q: "Can you service my watch?",
+    a: "Yes. Our clock and watch repair service handles batteries, bands, cleaning, and repairs on site in Lorain.",
+  },
+  {
+    q: "Is the watch I saw online still available?",
+    a: "Our inventory changes often. Call or request a quote and we will confirm availability and pricing.",
+  },
+];
+
+/** Clock & Watch Repair FAQs. */
+export const repairFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of clocks and watches do you repair?",
+    a: "Wristwatches, pocket watches, and wall, mantel, and grandfather clocks, from everyday quartz watches to antique heirlooms.",
+  },
+  {
+    q: "Can you replace my watch battery while I wait?",
+    a: "Usually, yes. Most battery replacements take just a few minutes, and we check the watch keeps time before you leave.",
+  },
+  {
+    q: "How much will my repair cost?",
+    a: "Estimates are free. Our technician looks at your watch or clock and gives you a price before any work begins.",
+  },
+  {
+    q: "How long does a repair take?",
+    a: "Batteries, straps, and bracelet sizing are often done while you wait. Overhauls and clock repairs take longer; we will give you a timeline with your estimate.",
+  },
+  {
+    q: "Do you make house calls for grandfather clocks?",
+    a: "Call us to talk about your clock. We will let you know the best way to get it serviced.",
+  },
+  {
+    q: "Do you service luxury watches?",
+    a: "Yes. We service fine mechanical watches, and we also carry pre-owned Rolex and other watch brands.",
+  },
+];

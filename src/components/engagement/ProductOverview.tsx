@@ -8,7 +8,7 @@ import QuoteDialog from "../quote/QuoteDialog";
 import SaveButton from "../quote/SaveButton";
 import Lightbox from "../gallery/Lightbox";
 import { site } from "@/lib/site";
-import { ringAlt, ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
+import { copyOf, ringAlt, ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
 
 /** Figma "Classic Solitaire · Product Detail — Quote Flow" › Product overview (2098:2763). */
 export default function ProductOverview({ ring, collection }: { ring: Ring; collection: RingCollection }) {
@@ -16,6 +16,7 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
   const photos = ring.gallery ?? [ring.photo];
   const [lightbox, setLightbox] = useState(false);
   const opts = collection.options ?? ringOptions;
+  const copy = copyOf(collection);
   const sizeLabel = opts.sizeName[0].toUpperCase() + opts.sizeName.slice(1);
 
   return (
@@ -62,10 +63,10 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
               onClose={() => setLightbox(false)}
             />
           )}
-          <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  Design inspiration`}</p>
+          <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  ${copy.captionTag}`}</p>
           <p className="font-serif text-[24px] leading-[1.2] font-bold">{collection.story}</p>
           <p className="max-w-[650px] text-[14px] leading-[1.5]">
-            Shown as design inspiration. Final stone, metal, and setting details are selected with our team.
+            {copy.disclaimer}
           </p>
         </div>
 
@@ -77,20 +78,20 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
               <SaveButton id={`${collection.base}/${ring.slug}`} name={ring.name} />
             </div>
             <p className="text-[16px] leading-[1.5] text-[#535862]">{ring.text}</p>
-            <p className="text-[16px] leading-[1.5] font-bold text-[#ff383b]">Pricing by quote</p>
+            <p className="text-[16px] leading-[1.5] font-bold text-[#ff383b]">{copy.priceNote}</p>
           </div>
 
           <span aria-hidden className="h-px w-full bg-[#d8d8d8]" />
 
           <div className="flex flex-col gap-[10px]">
-            <h2 className="font-serif text-[24px] leading-[1.12] font-bold text-[#111]">Make this design yours</h2>
+            <h2 className="font-serif text-[24px] leading-[1.12] font-bold text-[#111]">{copy.yoursHeading}</h2>
             <p className="max-w-[505px] text-[14px] leading-[1.45] text-[#535862]">{opts.yours}</p>
           </div>
 
           {/* Design options: information only, decided with the jeweler */}
           <dl className="flex flex-col">
             {[
-              ["Metal", "White gold, yellow gold or rose gold"],
+              [copy.metalLabel, copy.metalNote],
               [opts.stoneLabel, opts.stoneNote],
               [sizeLabel.replace(/\b\w/g, (c) => c.toUpperCase()), opts.sizeNote],
             ].map(([k, v], i) => (
@@ -103,7 +104,7 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
 
           <div className="flex flex-col gap-4">
             <QuoteButton className="w-full" />
-            <p className="text-center text-[14px] leading-[1.45] text-[#535862]">Our team will follow up to discuss your design and pricing.</p>
+            <p className="text-center text-[14px] leading-[1.45] text-[#535862]">{copy.followUp}</p>
           </div>
 
           <span aria-hidden className="h-px w-full bg-[#ddddda]" />
@@ -117,7 +118,7 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
             </a>
           </div>
         </div>
-        <QuoteDialog design={`${ring.title.join(" ")} (${ring.caption})`} sizeLabel={sizeLabel} sizes={opts.sizes} />
+        <QuoteDialog design={`${ring.title.join(" ")} (${ring.caption})`} sizeLabel={sizeLabel} sizes={opts.sizes} metals={copy.metals} metalLabel={copy.metalLabel} messageLabel={copy.messageLabel} messagePlaceholder={copy.messagePlaceholder} />
       </div>
     </section>
   );

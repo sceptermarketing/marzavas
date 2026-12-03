@@ -5,8 +5,8 @@ import type { Ring } from "./ring-collections";
  * Photo files keep the live site's style codes; names, metal tones and stone colors were written
  * from the photos.
  */
-export const metalTones = ["White", "Yellow", "Rose", "Two-tone", "Black"] as const;
-export const stoneColors = ["Diamond", "Blue", "Green", "Red", "Pink", "Purple", "Yellow & brown", "Multicolor", "Other", "No stones"] as const;
+export const metalTones = ["White", "Yellow", "Rose", "Two-tone", "Black", "Steel", "Gold"] as const;
+export const stoneColors = ["Diamond", "Blue", "Green", "Red", "Pink", "Purple", "Yellow & brown", "Multicolor", "Other", "No stones", "Black", "Gray", "Silver & white", "Gold"] as const;
 export type MetalTone = (typeof metalTones)[number];
 export type StoneColor = (typeof stoneColors)[number];
 
@@ -21,6 +21,8 @@ const metalWords: Record<MetalTone, string> = {
   Rose: "Rose gold",
   "Two-tone": "Two-tone",
   Black: "Black metal",
+  Steel: "Stainless steel",
+  Gold: "Gold",
 };
 const small = new Set(["and", "or", "of", "with", "the", "a", "in"]);
 /** Title case that keeps short joining words lowercase ("Pink and Diamond Halo Pendant"). */
@@ -30,7 +32,7 @@ export const titleCase = (s: string) =>
     .map((w, i) => (i > 0 && small.has(w) ? w : w.replace(/(^|-)([a-z])/g, (_, p, c) => p + c.toUpperCase())))
     .join(" ");
 /** Split a name over two lines of similar length, like the Figma product title. */
-const twoLines = (s: string): [string, string] => {
+export const twoLines = (s: string): [string, string] => {
   const words = s.split(" ");
   let best = 1;
   for (let i = 1; i < words.length; i++) {

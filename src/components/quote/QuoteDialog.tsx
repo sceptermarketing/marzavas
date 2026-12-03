@@ -9,13 +9,29 @@ type Field = "name" | "email" | "phone";
 const fieldClass =
   "w-full rounded-[8px] border border-black/[0.12] bg-white px-4 py-3 text-[16px] leading-[1.5] placeholder:text-black/45 focus:border-black focus:outline-none aria-[invalid=true]:border-red-600";
 const labelClass = "mb-2 block text-[14px] leading-[1.5] font-bold";
-const metals = ["Not sure yet", "White gold", "Yellow gold", "Rose gold"];
+const ringMetals = ["White gold", "Yellow gold", "Rose gold"];
 
 /**
  * Quote request form in a dialog, opened by any QuoteButton on the page ("quote:open" event).
  * The design is filled in; everything else but name, email and phone is optional.
  */
-export default function QuoteDialog({ design, sizeLabel, sizes }: { design: string; sizeLabel: string; sizes: string[] }) {
+export default function QuoteDialog({
+  design,
+  sizeLabel,
+  sizes,
+  metals = ringMetals,
+  metalLabel = "Metal",
+  messageLabel = "Tell us about your ideas",
+  messagePlaceholder = "Stone, budget, timeline, or anything else",
+}: {
+  design: string;
+  sizeLabel: string;
+  sizes: string[];
+  metals?: string[];
+  metalLabel?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [state, setState] = useState<"idle" | "pending" | "done" | "error">("idle");
@@ -125,10 +141,10 @@ export default function QuoteDialog({ design, sizeLabel, sizes }: { design: stri
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="quote-metal" className={labelClass}>
-                  Metal
+                  {metalLabel}
                 </label>
                 <select id="quote-metal" name="metal" className={fieldClass} defaultValue="Not sure yet">
-                  {metals.map((m) => (
+                  {["Not sure yet", ...metals].map((m) => (
                     <option key={m}>{m}</option>
                   ))}
                 </select>
@@ -147,13 +163,13 @@ export default function QuoteDialog({ design, sizeLabel, sizes }: { design: stri
             </div>
             <div>
               <label htmlFor="quote-message" className={labelClass}>
-                Tell us about your ideas
+                {messageLabel}
               </label>
               <textarea
                 id="quote-message"
                 name="message"
                 rows={3}
-                placeholder="Stone, budget, timeline, or anything else"
+                placeholder={messagePlaceholder}
                 className={`${fieldClass} resize-y`}
               />
             </div>

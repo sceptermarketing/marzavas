@@ -14,7 +14,10 @@ export function ringDetailMetadata(collection: RingCollection, slug: string): Me
   if (!ring) return {};
   return {
     title: ring.metaTitle ?? `${ring.title[0]}${collection.noun === "engagement ring" ? " Engagement Ring" : " Ring"}`,
-    description: `${ring.text} Personalize this ${ring.name.toLowerCase()} ${collection.noun}'s stone, setting, and metal with Marzavas & Son Jewelers in Lorain, Ohio.`,
+    description:
+      collection.noun === "watch"
+        ? `${ring.details[0]} Ask about this watch at Marzavas & Son Jewelers in Lorain, Ohio.`
+        : `${ring.text} Personalize this ${ring.name.toLowerCase()} ${collection.noun}'s stone, setting, and metal with Marzavas & Son Jewelers in Lorain, Ohio.`,
     alternates: { canonical: ringHref(collection, slug) },
     openGraph: { images: [{ url: ring.photo }] },
   };

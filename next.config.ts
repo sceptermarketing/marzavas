@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       { source: "/wedding/wedding-bands", destination: "/womens-wedding-bands", permanent: true },
       // The Our History page was removed; About Us (/our-story) tells the story now.
       { source: "/history", destination: "/our-story", permanent: true },
+      { source: "/watches/pre-owned-rolex", destination: "/pre-owned-rolex", permanent: true },
+      { source: "/watches/pre-owned-rolex/:slug", destination: "/pre-owned-rolex/:slug", permanent: true },
+      { source: "/watches/brands", destination: "/general-brand-list", permanent: true },
+      { source: "/watches/brands/:slug", destination: "/general-brand-list/:slug", permanent: true },
+      { source: "/services/clock-watch-repair", destination: "/clock-watch-repair", permanent: true },
+      { source: "/services/clock-watch-repair/:slug", destination: "/clock-watch-repair/:slug", permanent: true },
       // Engagement Rings moved from /wedding/engagement-rings; its four earlier design pages are now one catalog.
       ...["two-tone-solitaire", "vintage-inspired-pave", "two-tone-pave", "classic-solitaire"].map((slug) => ({
         source: `/wedding/engagement-rings/${slug}`,

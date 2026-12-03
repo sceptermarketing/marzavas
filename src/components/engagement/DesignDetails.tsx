@@ -1,13 +1,16 @@
 import QuoteButton from "../quote/QuoteButton";
-import { ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
+import { copyOf, ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
 
 /** Figma "Classic Solitaire · Product Detail — Quote Flow" › Design details (2098:2799). */
 export default function DesignDetails({ ring, collection }: { ring: Ring; collection: RingCollection }) {
+  const copy = copyOf(collection);
   const rows = [
-    ["Style", ring.style],
-    [(collection.options ?? ringOptions).stoneLabel, "Selected with you"],
-    ["Metal", "Explore options in store"],
-    ["Customization", "Stone, setting & metal"],
+    [copy.styleLabel, ring.style],
+    ...(copy.glanceRows ?? [
+      [(collection.options ?? ringOptions).stoneLabel, "Selected with you"],
+      ["Metal", "Explore options in store"],
+      ["Customization", "Stone, setting & metal"],
+    ]),
   ];
   return (
     <section id="design-details" className="scroll-mt-[110px] bg-white">
@@ -24,7 +27,7 @@ export default function DesignDetails({ ring, collection }: { ring: Ring; collec
         </div>
 
         <div data-reveal="right" className="flex w-full min-w-0 flex-1 flex-col gap-4 rounded-[16px] bg-surface p-6">
-          <h3 className="font-serif text-[28px] leading-[1.2] font-bold">Design at a glance</h3>
+          <h3 className="font-serif text-[28px] leading-[1.2] font-bold">{copy.glanceTitle}</h3>
           <dl className="flex flex-col gap-4">
             {rows.map(([k, v]) => (
               <div key={k} className="flex flex-col gap-4">
@@ -37,7 +40,7 @@ export default function DesignDetails({ ring, collection }: { ring: Ring; collec
             ))}
           </dl>
           <p className="text-[12px] leading-[1.5]">
-            Images are for inspiration. Final details and pricing are confirmed during your consultation.
+            {copy.glanceNote}
           </p>
         </div>
       </div>

@@ -4,16 +4,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import RingCard from "./RingCard";
 import GuidanceBar from "./GuidanceBar";
-import { ringHref, type RingCollection } from "@/lib/ring-collections";
+import { copyOf, ringHref, type RingCollection } from "@/lib/ring-collections";
 import { metalTones, stoneColors, type CatalogRing, type MetalTone, type StoneColor } from "@/lib/catalog";
 
 const PAGE = 12;
-const sorts = [
-  { id: "featured", label: "Featured" },
-  { id: "asc", label: "Style number: low to high" },
-  { id: "desc", label: "Style number: high to low" },
-] as const;
-type SortId = (typeof sorts)[number]["id"];
+const sortIds = ["featured", "asc", "desc"] as const;
+type SortId = (typeof sortIds)[number];
 
 /* Figma toolbar buttons: #f6f6f6, 12px radius, 16/12 padding, 16px medium text. */
 const toolButton =
@@ -48,6 +44,14 @@ export default function RingCatalog({
 }) {
   const all = collection.rings as CatalogRing[];
   const bands = layout === "bands";
+  const copy = copyOf(collection);
+  const [one, many] = copy.unit;
+  const sorts = sortIds.map((id) => ({
+    id,
+    label: id === "featured" ? "Featured" : `${copy.numberLabel}: ${id === "asc" ? "low to high" : "high to low"}`,
+  }));
+  const numberWord = copy.numberLabel.split(" ")[0].toLowerCase();
+  const altOf = (r: CatalogRing) => (numberWord ? `${r.name}, ${numberWord} ${r.code}` : r.name);
   // Only offer filter options this collection actually has.
   const metalChoices = metalTones.filter((m) => all.some((r) => r.metal === m));
   const stoneChoices = stoneColors.filter((s) => all.some((r) => r.stone === s));
@@ -97,7 +101,7 @@ export default function RingCatalog({
     <section id="ring-styles" className="scroll-mt-[110px] bg-white">
       <div className={`mx-auto flex w-full max-w-[1920px] flex-col px-5 py-12 md:py-16 lg:py-[72px] laptop:px-10 desktop:px-20 ${bands ? "gap-6" : "gap-12"}`}>
         <div data-reveal-stagger className="flex flex-col items-center gap-4 text-center">
-          <h2 className="heading-xl">Find your starting style.</h2>
+          <h2 className="heading-xl">{copy.heading}</h2>
           <p className="text-[16px] leading-[1.5]">{collection.intro}</p>
         </div>
 
@@ -106,69 +110,71 @@ export default function RingCatalog({
           <div className="flex min-h-[50px] flex-wrap items-center justify-between gap-3">
             {!bands && (
               <p aria-live="polite" className="text-[16px] leading-[1.45] font-medium text-[#171b18] md:text-[18px]">
-                {list.length} {list.length === 1 ? "Style" : "Styles"} Found
+                {list.length} {list.length === 1 ? one : many} Found
               </p>
             )}
-            <div className={`flex items-center gap-3 ${bands ? "w-full justify-between" : "ml-auto"}`}>
-              <button
-                type="button"
-                aria-expanded={panel === "filter"}
-                aria-controls="ring-filters"
-                onClick={() => setPanel(panel === "filter" ? null : "filter")}
-                className={toolButton}
-              >
-                Filter{active ? ` (${active})` : ""}
-                <img src="/images/icons/filter-lines.svg" alt="" className="size-6" />
-              </button>
-              <div ref={sortRef} className="relative">
+            {copy.filterable && (
+              <div className={`flex items-center gap-3 ${bands ? "w-full justify-between" : "ml-auto"}`}>
                 <button
                   type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={panel === "sort"}
-                  onClick={() => setPanel(panel === "sort" ? null : "sort")}
+                  aria-expanded={panel === "filter"}
+                  aria-controls="ring-filters"
+                  onClick={() => setPanel(panel === "filter" ? null : "filter")}
                   className={toolButton}
                 >
-                  Sort By
-                  <img
-                    src="/images/icons/chevron-down-mini.svg"
-                    alt=""
-                    className={`size-5 transition-transform duration-300 ${panel === "sort" ? "rotate-180" : ""}`}
-                  />
+                  Filter{active ? ` (${active})` : ""}
+                  <img src="/images/icons/filter-lines.svg" alt="" className="size-6" />
                 </button>
-                {panel === "sort" && (
-                  <ul
-                    role="listbox"
-                    aria-label="Sort styles"
-                    className="absolute top-[calc(100%+8px)] right-0 z-20 w-[min(260px,calc(100vw-40px))] overflow-hidden rounded-[12px] border border-black/10 bg-white py-2 shadow-[0_12px_24px_rgba(0,0,0,0.12)] motion-safe:animate-[fade-in_150ms_ease-out]"
+                <div ref={sortRef} className="relative">
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={panel === "sort"}
+                    onClick={() => setPanel(panel === "sort" ? null : "sort")}
+                    className={toolButton}
                   >
-                    {sorts.map((s) => (
-                      <li key={s.id} role="option" aria-selected={sort === s.id}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSort(s.id);
-                            setShown(PAGE);
-                            setPanel(null);
-                          }}
-                          className={`flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left text-[14px] leading-[1.5] hover:bg-surface ${
-                            sort === s.id ? "font-bold" : ""
-                          }`}
-                        >
-                          {s.label}
-                          {sort === s.id && <span aria-hidden>✓</span>}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                    Sort By
+                    <img
+                      src="/images/icons/chevron-down-mini.svg"
+                      alt=""
+                      className={`size-5 transition-transform duration-300 ${panel === "sort" ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {panel === "sort" && (
+                    <ul
+                      role="listbox"
+                      aria-label={`Sort ${many.toLowerCase()}`}
+                      className="absolute top-[calc(100%+8px)] right-0 z-20 w-[min(260px,calc(100vw-40px))] overflow-hidden rounded-[12px] border border-black/10 bg-white py-2 shadow-[0_12px_24px_rgba(0,0,0,0.12)] motion-safe:animate-[fade-in_150ms_ease-out]"
+                    >
+                      {sorts.map((s) => (
+                        <li key={s.id} role="option" aria-selected={sort === s.id}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSort(s.id);
+                              setShown(PAGE);
+                              setPanel(null);
+                            }}
+                            className={`flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left text-[14px] leading-[1.5] hover:bg-surface ${
+                              sort === s.id ? "font-bold" : ""
+                            }`}
+                          >
+                            {s.label}
+                            {sort === s.id && <span aria-hidden>✓</span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {panel === "filter" && (
             <div id="ring-filters" className="flex flex-col gap-5 rounded-[12px] bg-surface p-5 motion-safe:animate-[fade-in_150ms_ease-out] md:p-6">
               <fieldset className="flex flex-col gap-3">
-                <legend className="mb-3 text-[14px] leading-[1.5] font-bold">Metal tone</legend>
+                <legend className="mb-3 text-[14px] leading-[1.5] font-bold">{copy.filterLabels[0]}</legend>
                 <div className="flex flex-wrap gap-2">
                   {metalChoices.map((m) => (
                     <Chip key={m} value={m} on={metals.includes(m)} toggle={toggle(setMetals)} />
@@ -176,7 +182,7 @@ export default function RingCatalog({
                 </div>
               </fieldset>
               <fieldset className="flex flex-col gap-3">
-                <legend className="mb-3 text-[14px] leading-[1.5] font-bold">Stone color</legend>
+                <legend className="mb-3 text-[14px] leading-[1.5] font-bold">{copy.filterLabels[1]}</legend>
                 <div className="flex flex-wrap gap-2">
                   {stoneChoices.map((s) => (
                     <Chip key={s} value={s} on={stones.includes(s)} toggle={toggle(setStones)} />
@@ -197,13 +203,13 @@ export default function RingCatalog({
           <ul data-reveal-stagger className={`grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 ${bands ? "" : "lg:gap-y-12"}`}>
             {visible.map((r, i) => (
               <li key={r.slug} className={i >= PAGE ? "motion-safe:animate-[fade-in_400ms_ease-out]" : ""}>
-                <RingCard ring={r} href={ringHref(collection, r.slug)} alt={`${r.name}, style ${r.code}`} fit="cover" />
+                <RingCard ring={r} href={ringHref(collection, r.slug)} alt={altOf(r)} fit="cover" />
               </li>
             ))}
           </ul>
         ) : (
           <div className="flex flex-col items-center gap-3 py-10 text-center">
-            <p className="text-[16px] leading-[1.5]">No styles match those filters.</p>
+            <p className="text-[16px] leading-[1.5]">No {many.toLowerCase()} match those filters.</p>
             <button type="button" onClick={clear} className="cursor-pointer text-[14px] font-bold underline hover:opacity-70">
               Clear all filters
             </button>
@@ -214,7 +220,7 @@ export default function RingCatalog({
           (bands ? (
             <div className="flex flex-col items-center gap-[10px]">
               <p aria-live="polite" className="text-[13px] leading-[18px] text-black/60">
-                Showing {visible.length} of {list.length} {list.length === 1 ? "style" : "styles"}
+                Showing {visible.length} of {list.length} {(list.length === 1 ? one : many).toLowerCase()}
               </p>
               <span aria-hidden className="relative h-[2px] w-40 bg-black/20">
                 <span className="absolute inset-y-0 left-0 bg-black transition-[width] duration-500" style={{ width: `${(visible.length / list.length) * 100}%` }} />
@@ -225,14 +231,14 @@ export default function RingCatalog({
                   onClick={() => setShown((n) => n + PAGE)}
                   className="h-[54px] cursor-pointer rounded-[12px] bg-black px-6 text-[16px] leading-[normal] font-bold text-white transition-colors hover:bg-neutral-800"
                 >
-                  Load More Styles
+                  Load More {many}
                 </button>
               )}
             </div>
           ) : (
             <div className="flex flex-col gap-[18px]">
               <p className="text-[12px] leading-[1.5] text-[#626262]">
-                Showing {visible.length} of {list.length} {list.length === 1 ? "style" : "styles"}
+                Showing {visible.length} of {list.length} {(list.length === 1 ? one : many).toLowerCase()}
               </p>
               {visible.length < list.length && (
                 <button
@@ -240,7 +246,7 @@ export default function RingCatalog({
                   onClick={() => setShown((n) => n + PAGE)}
                   className="w-full cursor-pointer rounded-[3px] bg-surface px-5 py-[15px] text-[13px] leading-[1.5] font-medium text-[#202824] transition-colors hover:bg-neutral-200"
                 >
-                  Load More Styles
+                  Load More {many}
                 </button>
               )}
             </div>
