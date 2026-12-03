@@ -37,7 +37,7 @@ const collections: Collection[] = [
   { label: "Men’s Bands", href: "/wedding/mens-bands", src: "/images/col-mens.jpg" },
   {
     label: "Bracelets",
-    href: "/jewelry/bracelets",
+    href: "/bracelets",
     src: "/images/col-bracelets.png",
     imgClass: "!h-full !w-[137.2%] !left-[-18.6%] !max-w-none",
   },

@@ -91,7 +91,7 @@ export const mainNav: NavItem[] = [
           links: [
             { label: "Rings", href: "/rings" },
             { label: "Necklaces", href: "/necklaces" },
-            { label: "Bracelets", href: "/jewelry/bracelets" },
+            { label: "Bracelets", href: "/bracelets" },
             { label: "Earrings", href: "/jewelry/earrings" },
           ],
         },

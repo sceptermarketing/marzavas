@@ -250,3 +250,35 @@ export const necklacesFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
   },
 ];
+
+/** Bracelets page FAQs (same layout as Engagement Rings). */
+export const braceletsFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of bracelets do you design?",
+    a: "Bangles, cuffs, link and curb chains, ID bracelets, and diamond tennis-style pieces. The styles on this page are a selection of pieces from our workshop.",
+  },
+  {
+    q: "Can I have one of these bracelets made for me?",
+    a: "Yes. Any design can be a starting point. We can recreate it as shown or adjust the stones, setting, and metal to make it yours.",
+  },
+  {
+    q: "Can you engrave a name or message on a bracelet?",
+    a: "Yes. From ID bracelets to bangles with a hidden message, we can add names, dates, or words that mean something to you.",
+  },
+  {
+    q: "What metals can I choose from?",
+    a: "We work with white, yellow, and rose gold as well as platinum, and we can combine them in two-tone designs.",
+  },
+  {
+    q: "How do I find the right bracelet size?",
+    a: "Measure snugly around your wrist and add about half an inch to an inch for comfort, or visit us and we will size you in person.",
+  },
+  {
+    q: "How long does a custom bracelet take?",
+    a: "Timing depends on the design and stones. We will give you a clear timeline during your consultation.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
+  },
+];
