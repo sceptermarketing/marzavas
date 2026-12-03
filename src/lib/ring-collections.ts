@@ -17,6 +17,10 @@ export type Ring = {
   style: string;
   card: string;
   photo: string;
+  /** More photos of the same style (shown as thumbnails on the detail page). */
+  gallery?: string[];
+  /** Overrides the detail page's <title>. */
+  metaTitle?: string;
 };
 
 export const engagementRings: Ring[] = [
@@ -137,6 +141,9 @@ export const anniversaryRings: Ring[] = [
   },
 ];
 
+import { catalogRings } from "./rings-catalog";
+import { catalogNecklaces } from "./necklaces-catalog";
+
 export type RingCollection = {
   /** Listing page; detail pages live underneath it. */
   base: string;
@@ -149,6 +156,22 @@ export type RingCollection = {
   /** Heading beside "Design at a glance". */
   headline: [string, string];
   rings: Ring[];
+  /** Detail page wording for this kind of jewelry (defaults are for rings). */
+  options?: {
+    stoneButton: string;
+    sizeName: string;
+    sizes: string[];
+    sizeGuide?: { label: string; href: string };
+  };
+};
+
+/* US ring sizes 3–13 in half sizes. */
+const ringSizes = Array.from({ length: 21 }, (_, i) => String(3 + i / 2));
+export const ringOptions = {
+  stoneButton: "Choose your center stone with our team",
+  sizeName: "ring size",
+  sizes: ringSizes,
+  sizeGuide: { label: "Ring size guide", href: "/ring-sizing" },
 };
 
 export const collections = {
@@ -170,7 +193,33 @@ export const collections = {
     headline: ["Years well spent.", "A ring to mark them."],
     rings: anniversaryRings,
   },
+  rings: {
+    base: "/rings",
+    noun: "ring",
+    intro: "A selection of custom designs from our workshop. Customize the stone, setting, and metal in a personal consultation.",
+    allLabel: "Explore All Rings",
+    story: "Every piece is different. Yours should be, too.",
+    headline: ["One of a kind.", "Made for you."],
+    rings: catalogRings,
+  },
+  necklaces: {
+    base: "/necklaces",
+    noun: "necklace",
+    intro: "A selection of custom designs from our workshop. Customize the stones, setting, and metal in a personal consultation.",
+    allLabel: "Explore All Necklaces",
+    story: "Every piece is different. Yours should be, too.",
+    headline: ["One of a kind.", "Made for you."],
+    rings: catalogNecklaces,
+    options: {
+      stoneButton: "Choose your stones with our team",
+      sizeName: "chain length",
+      sizes: ["16 in", "18 in", "20 in", "22 in", "24 in"],
+    },
+  },
 } satisfies Record<string, RingCollection>;
+
+/** Alt text for a ring photo, without doubling "ring" when the name already ends with it. */
+export const ringAlt = (r: Ring, c: RingCollection) => (/\b(ring|necklace|pendant|band)$/i.test(r.name) ? r.name : `${r.name} ${c.noun}`);
 
 export const ringHref = (c: RingCollection, slug: string) => `${c.base}/${slug}`;
 export const findRing = (c: RingCollection, slug: string) => c.rings.find((r) => r.slug === slug);

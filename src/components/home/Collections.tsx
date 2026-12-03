@@ -17,7 +17,7 @@ type Collection = {
 const collections: Collection[] = [
   {
     label: "Necklaces",
-    href: "/jewelry/necklaces",
+    href: "/necklaces",
     src: "/images/col-necklaces.jpg",
     overlay: "linear-gradient(180.67deg, rgba(0,0,0,0) 73.915%, rgba(0,0,0,0.3) 86.881%)",
   },

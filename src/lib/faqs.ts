@@ -186,3 +186,67 @@ export const anniversaryFaqs: Pick<Faq, "q" | "a">[] = [
     a: "Pick a starting style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
   },
 ];
+
+/** Rings page FAQs (same layout as Engagement Rings). */
+export const ringsFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of rings do you design?",
+    a: "Everything from engagement rings and wedding bands to gemstone cocktail rings, men’s rings, and signet rings. The styles on this page are a selection of pieces from our workshop.",
+  },
+  {
+    q: "Can I have one of these rings made for me?",
+    a: "Yes. Any design can be a starting point. We can recreate it as shown or adjust the stone, setting, and metal to make it yours.",
+  },
+  {
+    q: "Can you use my own stone or a family heirloom?",
+    a: "Yes. Bring in a stone or a piece you already own and we will talk through how to give it new life.",
+  },
+  {
+    q: "What metals can I choose from?",
+    a: "We work with white, yellow, and rose gold as well as platinum, and we can combine them in two-tone designs.",
+  },
+  {
+    q: "Do you make men’s rings and signet rings?",
+    a: "Yes. From bold gemstone rings to monogram signets, we design men’s rings with the same care as every other piece.",
+  },
+  {
+    q: "How long does a custom ring take?",
+    a: "Timing depends on the design and stones. We will give you a clear timeline during your consultation.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Pick a style you love, then book a consultation. We will help you refine the stone, setting, and metal from there.",
+  },
+];
+
+/** Necklaces page FAQs (same layout as Engagement Rings). */
+export const necklacesFaqs: Pick<Faq, "q" | "a">[] = [
+  {
+    q: "What kinds of necklaces do you design?",
+    a: "Pendants, crosses, nameplates, statement necklaces, and more. The styles on this page are a selection of pieces from our workshop.",
+  },
+  {
+    q: "Can I have one of these necklaces made for me?",
+    a: "Yes. Any design can be a starting point. We can recreate it as shown or adjust the stones, setting, and metal to make it yours.",
+  },
+  {
+    q: "Can you turn my own stone or heirloom into a pendant?",
+    a: "Yes. Bring in a loose stone, a ring you no longer wear, or a family piece, and we will talk through how to give it new life as a pendant.",
+  },
+  {
+    q: "What metals can I choose from?",
+    a: "We work with white, yellow, and rose gold as well as platinum, and we can combine them in two-tone designs.",
+  },
+  {
+    q: "What chain length should I choose?",
+    a: "Most pendants sit well on a 16 to 20 inch chain. We can help you choose a length and chain style that suit the piece and the way you like to wear it.",
+  },
+  {
+    q: "How long does a custom necklace take?",
+    a: "Timing depends on the design and stones. We will give you a clear timeline during your consultation.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Pick a style you love, then book a consultation. We will help you refine the stones, setting, and metal from there.",
+  },
+];

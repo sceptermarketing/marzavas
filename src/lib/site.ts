@@ -89,8 +89,8 @@ export const mainNav: NavItem[] = [
         {
           title: "Shop by Piece",
           links: [
-            { label: "Rings", href: "/jewelry/rings" },
-            { label: "Necklaces", href: "/jewelry/necklaces" },
+            { label: "Rings", href: "/rings" },
+            { label: "Necklaces", href: "/necklaces" },
             { label: "Bracelets", href: "/jewelry/bracelets" },
             { label: "Earrings", href: "/jewelry/earrings" },
           ],

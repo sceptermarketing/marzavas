@@ -6,15 +6,13 @@ import Link from "next/link";
 import { useState } from "react";
 import Icon, { icons } from "../Icon";
 import { site } from "@/lib/site";
-import type { Ring, RingCollection } from "@/lib/ring-collections";
+import { ringAlt, ringOptions, type Ring, type RingCollection } from "@/lib/ring-collections";
 
 const metals = [
   { name: "White gold", swatch: "/images/icons/metal-white-gold.svg" },
   { name: "Yellow gold", swatch: "/images/icons/metal-yellow-gold.svg" },
   { name: "Rose gold", swatch: "/images/icons/metal-rose-gold.svg" },
 ];
-/* US ring sizes 3–13 in half sizes. */
-const sizes = Array.from({ length: 21 }, (_, i) => String(3 + i / 2));
 
 const DownArrow = () => <Icon {...icons.arrowRightBold} className="rotate-90" />;
 
@@ -22,6 +20,9 @@ const DownArrow = () => <Icon {...icons.arrowRightBold} className="rotate-90" />
 export default function ProductOverview({ ring, collection }: { ring: Ring; collection: RingCollection }) {
   const [metal, setMetal] = useState(metals[0].name);
   const [size, setSize] = useState("");
+  const [photo, setPhoto] = useState(ring.photo);
+  const opts = collection.options ?? ringOptions;
+  const sizeLabel = opts.sizeName[0].toUpperCase() + opts.sizeName.slice(1);
 
   return (
     <section className="bg-surface">
@@ -30,9 +31,28 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
         <div data-reveal="left" className="flex flex-col gap-4 lg:w-[55%] lg:shrink-0">
           <div className="flex aspect-[704/584] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white lg:aspect-auto lg:h-[584px]">
             <div className="relative aspect-[664/374] w-[94.3%]">
-              <Image src={ring.photo} alt={`${ring.name} ${collection.noun}`} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
+              <Image src={photo} alt={ringAlt(ring, collection)} fill priority sizes="(min-width: 1024px) 664px, 94vw" className="object-contain" />
             </div>
           </div>
+          {ring.gallery && (
+            <ul className="flex flex-wrap gap-2" aria-label="More views">
+              {ring.gallery.map((g, i) => (
+                <li key={g}>
+                  <button
+                    type="button"
+                    aria-label={`View ${i + 1} of ${ring.gallery!.length}`}
+                    aria-pressed={photo === g}
+                    onClick={() => setPhoto(g)}
+                    className={`relative block h-[45px] w-20 cursor-pointer overflow-hidden rounded-[8px] border-2 transition-colors ${
+                      photo === g ? "border-black" : "border-transparent hover:border-black/30"
+                    }`}
+                  >
+                    <Image src={g} alt="" fill sizes="80px" className="object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="text-[11px] leading-[1.5] font-bold whitespace-pre uppercase">{`${ring.caption}  /  Design inspiration`}</p>
           <p className="font-serif text-[24px] leading-[1.2] font-bold md:text-[28px]">{collection.story}</p>
           <p className="max-w-[650px] text-[14px] leading-[1.5]">
@@ -84,33 +104,39 @@ export default function ProductOverview({ ring, collection }: { ring: Ring; coll
               href="#design-details"
               className="flex items-center justify-center gap-2 rounded-[12px] bg-white p-4 text-center text-[14px] leading-[1.5] font-bold transition-colors hover:bg-neutral-100"
             >
-              Choose your center stone with our team
+              {opts.stoneButton}
               <DownArrow />
             </a>
             <p className="text-[13px] leading-[1.5]">Explore the shape, size, and details that feel like you.</p>
           </div>
 
           <div className="flex items-center justify-between gap-4">
-            <label className="relative flex w-[76.5%] cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-white p-4 text-[14px] leading-[1.5] font-bold transition-colors focus-within:outline-2 focus-within:outline-black hover:bg-neutral-100">
-              <span>{size ? `Ring size ${size}` : "Select ring size"}</span>
+            <label
+              className={`relative flex cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-white p-4 text-[14px] leading-[1.5] font-bold transition-colors focus-within:outline-2 focus-within:outline-black hover:bg-neutral-100 ${
+                opts.sizeGuide ? "w-[76.5%]" : "w-full"
+              }`}
+            >
+              <span>{size ? `${sizeLabel} ${size}` : `Select ${opts.sizeName}`}</span>
               <DownArrow />
               <select
-                aria-label="Ring size"
+                aria-label={sizeLabel}
                 value={size}
                 onChange={(e) => setSize(e.target.value)}
                 className="absolute inset-0 cursor-pointer opacity-0"
               >
-                <option value="">Select ring size</option>
-                {sizes.map((s) => (
+                <option value="">Select {opts.sizeName}</option>
+                {opts.sizes.map((s) => (
                   <option key={s} value={s}>
                     {s}
                   </option>
                 ))}
               </select>
             </label>
-            <Link href="/ring-sizing" className="text-[14px] leading-[1.5] whitespace-nowrap underline hover:opacity-70">
-              Ring size guide
-            </Link>
+            {opts.sizeGuide && (
+              <Link href={opts.sizeGuide.href} className="text-[14px] leading-[1.5] whitespace-nowrap underline hover:opacity-70">
+                {opts.sizeGuide.label}
+              </Link>
+            )}
           </div>
 
           <div className="flex flex-col gap-4">

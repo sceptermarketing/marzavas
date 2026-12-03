@@ -13,7 +13,7 @@ export function ringDetailMetadata(collection: RingCollection, slug: string): Me
   const ring = findRing(collection, slug);
   if (!ring) return {};
   return {
-    title: `${ring.title[0]}${collection.noun === "engagement ring" ? " Engagement Ring" : " Ring"}`,
+    title: ring.metaTitle ?? `${ring.title[0]}${collection.noun === "engagement ring" ? " Engagement Ring" : " Ring"}`,
     description: `${ring.text} Personalize this ${ring.name.toLowerCase()} ${collection.noun}'s stone, setting, and metal with Marzavas & Son Jewelers in Lorain, Ohio.`,
     alternates: { canonical: ringHref(collection, slug) },
     openGraph: { images: [{ url: ring.photo }] },
@@ -36,7 +36,7 @@ export default function RingDetail({
     <main>
       <ProductOverview ring={ring} collection={collection} />
       <DesignDetails ring={ring} collection={collection} />
-      <MoreDesigns collection={collection} />
+      <MoreDesigns collection={collection} current={ring.slug} />
       <Faq items={faqs} spacing="full" />
       <Testimonials />
     </main>
