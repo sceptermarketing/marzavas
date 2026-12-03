@@ -58,11 +58,35 @@ export const contactSchema = z.object({
   company: honeypot,
 });
 
+export const appointmentKinds = ["In-store visit", "Virtual appointment"] as const;
+export const appointmentReasons = [
+  "Engagement rings & bridal",
+  "Custom jewelry design",
+  "Jewelry repair",
+  "Clock & watch repair",
+  "Pre-owned Rolex & watches",
+  "Something else",
+] as const;
+export const appointmentTimes = ["Morning", "Midday", "Afternoon"] as const;
+
+export const appointmentSchema = z.object({
+  kind: z.enum(appointmentKinds),
+  reason: z.enum(appointmentReasons),
+  day: z.string().trim().min(1, "Please choose a day").max(40),
+  time: z.enum(appointmentTimes),
+  name,
+  phone,
+  email: optional(email),
+  message: z.string().trim().max(2000).optional(),
+  company: honeypot,
+});
+
 export const formSchemas = {
   "ring-design": ringDesignSchema,
   newsletter: newsletterSchema,
   contact: contactSchema,
   quote: quoteSchema,
+  appointment: appointmentSchema,
 } as const;
 
 export type FormName = keyof typeof formSchemas;
@@ -72,6 +96,7 @@ export const formTitles: Record<FormName, string> = {
   newsletter: "Newsletter sign-up",
   contact: "Website inquiry",
   quote: "Quote request",
+  appointment: "Appointment request",
 };
 
 /** Posts a form to the API route. Throws with a readable message on failure. */

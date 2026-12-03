@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
       { source: "/watches/brands/:slug", destination: "/general-brand-list/:slug", permanent: true },
       { source: "/services/clock-watch-repair", destination: "/clock-watch-repair", permanent: true },
       { source: "/services/clock-watch-repair/:slug", destination: "/clock-watch-repair/:slug", permanent: true },
+      // Customer Care pages: common alternate URLs, and the header's Virtual Appointment link.
+      { source: "/virtual-appointment", destination: "/appointment?type=virtual", permanent: true },
+      { source: "/appointments", destination: "/appointment", permanent: true },
+      { source: "/book-an-appointment", destination: "/appointment", permanent: true },
+      { source: "/faq", destination: "/faqs", permanent: true },
+      { source: "/ring-size-guide", destination: "/ring-sizing", permanent: true },
+      { source: "/shipping-and-returns", destination: "/shipping-returns", permanent: true },
       { source: "/services/jewelry-repair", destination: "/jewelry-repair", permanent: true },
       { source: "/services/jewelry-repair/:slug", destination: "/jewelry-repair/:slug", permanent: true },
       // Engagement Rings moved from /wedding/engagement-rings; its four earlier design pages are now one catalog.

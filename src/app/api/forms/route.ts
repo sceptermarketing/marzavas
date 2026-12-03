@@ -15,6 +15,8 @@ import { site } from "@/lib/site";
 
 const labels: Record<string, string> = {
   meet: "How to meet",
+  kind: "Appointment type",
+  reason: "Reason for visit",
   day: "Preferred day",
   time: "Preferred time",
   stone: "Center stone",

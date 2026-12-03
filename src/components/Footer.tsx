@@ -73,11 +73,11 @@ export default function Footer() {
           </p>
           <div className="relative flex w-full max-w-[320px] flex-col items-stretch gap-4 md:w-auto md:max-w-none md:flex-row md:flex-wrap md:items-center md:gap-6">
             <Link
-              href="/virtual-appointment"
+              href="/appointment"
               className="flex w-full items-center justify-center gap-1 rounded-[12px] bg-white px-6 py-4 text-[16px] leading-[normal] font-bold hover:bg-neutral-100 md:w-auto"
             >
               <Icon {...icons.speakerBold} />
-              Virtual Appointment
+              Appointment
             </Link>
             <Link
               href="/contact"

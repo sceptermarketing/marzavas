@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/general-brand-list`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/clock-watch-repair`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/jewelry-repair`, priority: 0.7, changeFrequency: "monthly" },
+    ...["faqs", "ring-sizing", "jewelry-care", "shipping-returns", "financing", "appointment"].map((p) => ({
+      url: `${siteUrl}/${p}`,
+      priority: 0.5,
+      changeFrequency: "yearly" as const,
+    })),
     ...Object.values(collections).flatMap((c) =>
       c.rings.map((r) => ({ url: `${siteUrl}${ringHref(c, r.slug)}`, priority: 0.6, changeFrequency: "monthly" as const })),
     ),

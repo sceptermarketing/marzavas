@@ -128,11 +128,11 @@ export default function Header() {
             <span aria-hidden className="hidden h-[21px] w-px bg-[#d9d9d9] lg:block" />
             <div className="flex items-center gap-3">
               <Link
-                href="/virtual-appointment"
+                href="/appointment"
                 className="hidden items-center justify-center gap-1 text-[14px] leading-[normal] whitespace-nowrap hover:opacity-70 lg:flex"
               >
                 <Icon {...icons.speaker} />
-                Virtual Appointment
+                Appointment
               </Link>
               <Link
                 href="/contact"
@@ -225,9 +225,9 @@ export default function Header() {
                 )}
               </div>
             ))}
-            <Link href="/virtual-appointment" className="flex items-center gap-1 py-3 text-[16px]">
+            <Link href="/appointment" className="flex items-center gap-1 py-3 text-[16px]">
               <Icon {...icons.speaker} />
-              Virtual Appointment
+              Appointment
             </Link>
             <Link href="/contact" className="mb-4 flex items-center justify-center gap-1 rounded-[12px] bg-black px-3 py-3 text-[16px] text-white sm:hidden">
               <Icon {...icons.call} />

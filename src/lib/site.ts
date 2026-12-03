@@ -197,7 +197,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Jewelry Care", href: "/jewelry-care" },
       { label: "Shipping & Returns", href: "/shipping-returns" },
       { label: "Financing", href: "/financing" },
-      { label: "Appointments", href: "/appointments" },
+      { label: "Appointment", href: "/appointment" },
     ],
   },
 ];
